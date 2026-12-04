@@ -1,0 +1,1783 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escapar string para RegExp em JavaScript | escapecat</title>
+<meta name="description" content="Polyfill de RegExp.escape para JavaScript: escape qualquer string para uma expressão regular exatamente como o RegExp.escape do ES2025. Cerca de 1 KB.">
+<meta name="theme-color" content="#fbf7f2">
+<link rel="canonical" href="https://kwy404.github.io/escapecat/pt/">
+<link rel="alternate" hreflang="en" href="https://kwy404.github.io/escapecat/">
+<link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/escapecat/pt/">
+<link rel="alternate" hreflang="es" href="https://kwy404.github.io/escapecat/es/">
+<link rel="alternate" hreflang="ja" href="https://kwy404.github.io/escapecat/ja/">
+<link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/escapecat/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="escapecat">
+<meta property="og:title" content="escapecat: RegExp.escape em qualquer engine">
+<meta property="og:description" content="Polyfill de RegExp.escape para JavaScript: escape qualquer string para uma expressão regular exatamente como o RegExp.escape do ES2025. Cerca de 1 KB.">
+<meta property="og:url" content="https://kwy404.github.io/escapecat/pt/">
+<meta property="og:image" content="https://kwy404.github.io/escapecat/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="escapecat: RegExp.escape em qualquer engine">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="escapecat: RegExp.escape em qualquer engine">
+<meta name="twitter:description" content="Polyfill de RegExp.escape para JavaScript: escape qualquer string para uma expressão regular exatamente como o RegExp.escape do ES2025. Cerca de 1 KB.">
+<meta name="twitter:image" content="https://kwy404.github.io/escapecat/og.png">
+<meta name="twitter:image:alt" content="escapecat: RegExp.escape em qualquer engine">
+<script>
+  // Apply the saved theme before the first paint. Monsoon and the page CSS
+  // both read data-theme on <html>. On the English root a first visit may
+  // follow the browser language.
+  (function () {
+    var root = document.documentElement;
+    try {
+      var t = localStorage.getItem('voodoo:theme');
+      t = t && t.replace(/"/g, '');
+      if (t === 'dark' || t === 'light') {
+        root.setAttribute('data-theme', t);
+        root.style.colorScheme = t;
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#0b0a16' : '#fbf7f2');
+      }
+    } catch (e) {}
+    root.classList.add('js');
+    
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.0/dist/voodoo.core.min.js" defer data-manual></script>
+<style>
+  /* ------------------------------------------------------------------ theme
+     Light is the default. Dark applies with data-theme="dark", or with the
+     system preference while no theme was chosen. Monsoon reads the same
+     attribute, so its tokens and these follow one switch. */
+  :root {
+    --seed: #ff7a45;
+    --coral: #ff7a45; --teal: #14b8a6; --violet: #7c5cff;
+    --font-display: 'Bricolage Grotesque', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
+    --font-text: 'Inter', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-sans: var(--font-text);
+
+    --bg: #fbf7f2; --bg-alt: #f5ede3; --bg-deep: #f1e8f8;
+    --ink: #1b1530; --ink-2: #4b4462; --ink-3: #6b6581;
+    --line: rgb(27 21 48 / .09); --line-2: rgb(27 21 48 / .16);
+    --card: rgb(255 255 255 / .72); --card-solid: #ffffff;
+    --shadow: 0 1px 2px rgb(60 30 20 / .06), 0 12px 32px -12px rgb(120 60 30 / .22);
+    --shadow-lg: 0 2px 6px rgb(60 30 20 / .06), 0 40px 80px -30px rgb(120 60 30 / .35);
+    --aurora-1: #ffb38a; --aurora-2: #8ff0df; --aurora-3: #c9b8ff; --aurora-4: #ffe08a; --aurora-o: .75;
+    --code-bg: #fffdfa; --code-bar: #f7f0e8; --code-ink: #2a2342; --code-gutter: #a79dba; --code-line: rgb(27 21 48 / .08);
+    --syn-k: #c2185b; --syn-s: #1b7f4a; --syn-c: #8a8299; --syn-n: #b45309; --syn-f: #1d6fb8; --syn-p: #6b5f86; --syn-esc: #d9480f;
+    --chip-bg: rgb(255 255 255 / .92);
+    --ok: #15803d; --bad: #b91c1c; --dst-lead: #b45309; --dst-syntax: #c2410c; --dst-teal: #0f766e; --dst-violet: #6d28d9; --dst-red: #b91c1c;
+    --ill-shadow: rgb(120 60 30 / .14); --ill-whisker: rgb(43 31 74 / .45); --ill-card: #ffffff; --ill-card-line: rgb(27 21 48 / .12); --ill-text: #2a2342; --ill-dash: rgb(27 21 48 / .3); --ill-z: #7c5cff; --ill-eye: #ffffff;
+    --grain-o: .05;
+    --beam: radial-gradient(closest-side, rgb(255 150 100 / .5), transparent);
+    --switch-bg: linear-gradient(135deg, #ffe0cc, #cdf6ee);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b0a16; --bg-alt: #110f22; --bg-deep: #17122f;
+    --ink: #f4f1ff; --ink-2: #c5bfdc; --ink-3: #9a93b5;
+    --line: rgb(255 255 255 / .08); --line-2: rgb(255 255 255 / .15);
+    --card: rgb(255 255 255 / .045); --card-solid: #15122a;
+    --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 16px 40px -16px rgb(0 0 0 / .7);
+    --shadow-lg: 0 2px 6px rgb(0 0 0 / .4), 0 50px 100px -30px rgb(0 0 0 / .85);
+    --aurora-1: #ff6a3d; --aurora-2: #0fb5a0; --aurora-3: #6b4dff; --aurora-4: #ff3d8b; --aurora-o: .5;
+    --code-bg: #0f0d1f; --code-bar: #17142c; --code-ink: #ece8ff; --code-gutter: #5d5679; --code-line: rgb(255 255 255 / .06);
+    --syn-k: #ff8fb1; --syn-s: #a5e8a0; --syn-c: #8a86a8; --syn-n: #ffd27a; --syn-f: #7fd4ff; --syn-p: #c9c5e6; --syn-esc: #ffb08a;
+    --chip-bg: rgb(30 26 56 / .88);
+    --ok: #86efac; --bad: #fca5a5; --dst-lead: #fcd34d; --dst-syntax: #ffb08a; --dst-teal: #5eead4; --dst-violet: #c4b5fd; --dst-red: #fca5a5;
+    --ill-shadow: rgb(0 0 0 / .45); --ill-whisker: rgb(255 255 255 / .35); --ill-card: #1e1a3a; --ill-card-line: rgb(255 255 255 / .12); --ill-text: #ece8ff; --ill-dash: rgb(255 255 255 / .3); --ill-z: #c9b8ff; --ill-eye: #ffffff;
+    --grain-o: .08;
+    --beam: radial-gradient(closest-side, rgb(255 110 60 / .4), transparent);
+    --switch-bg: linear-gradient(135deg, #2a2350, #0f3a3f);
+  } }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0b0a16; --bg-alt: #110f22; --bg-deep: #17122f;
+    --ink: #f4f1ff; --ink-2: #c5bfdc; --ink-3: #9a93b5;
+    --line: rgb(255 255 255 / .08); --line-2: rgb(255 255 255 / .15);
+    --card: rgb(255 255 255 / .045); --card-solid: #15122a;
+    --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 16px 40px -16px rgb(0 0 0 / .7);
+    --shadow-lg: 0 2px 6px rgb(0 0 0 / .4), 0 50px 100px -30px rgb(0 0 0 / .85);
+    --aurora-1: #ff6a3d; --aurora-2: #0fb5a0; --aurora-3: #6b4dff; --aurora-4: #ff3d8b; --aurora-o: .5;
+    --code-bg: #0f0d1f; --code-bar: #17142c; --code-ink: #ece8ff; --code-gutter: #5d5679; --code-line: rgb(255 255 255 / .06);
+    --syn-k: #ff8fb1; --syn-s: #a5e8a0; --syn-c: #8a86a8; --syn-n: #ffd27a; --syn-f: #7fd4ff; --syn-p: #c9c5e6; --syn-esc: #ffb08a;
+    --chip-bg: rgb(30 26 56 / .88);
+    --ok: #86efac; --bad: #fca5a5; --dst-lead: #fcd34d; --dst-syntax: #ffb08a; --dst-teal: #5eead4; --dst-violet: #c4b5fd; --dst-red: #fca5a5;
+    --ill-shadow: rgb(0 0 0 / .45); --ill-whisker: rgb(255 255 255 / .35); --ill-card: #1e1a3a; --ill-card-line: rgb(255 255 255 / .12); --ill-text: #ece8ff; --ill-dash: rgb(255 255 255 / .3); --ill-z: #c9b8ff; --ill-eye: #ffffff;
+    --grain-o: .08;
+    --beam: radial-gradient(closest-side, rgb(255 110 60 / .4), transparent);
+    --switch-bg: linear-gradient(135deg, #2a2350, #0f3a3f);
+  }
+
+  /* ------------------------------------------------------------------ base */
+  html { scroll-behavior: smooth; scrollbar-color: color-mix(in oklab, var(--coral) 55%, var(--bg)) var(--bg); scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--coral) 50%, var(--bg)); border-radius: 99px; border: 2px solid var(--bg); }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  html, body { overflow-x: clip; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-text); transition: background-color .4s, color .4s; }
+  h1, h2, h3, .display { font-family: var(--font-display); text-wrap: balance; }
+  p { text-wrap: pretty; }
+  code, pre, kbd, .mono { font-family: var(--font-mono); }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: color-mix(in oklab, var(--coral) 35%, transparent); }
+  :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 10px; }
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: .6rem 1rem; border-radius: 10px; background: var(--ink); color: var(--bg); }
+  .skip:focus { top: 1rem; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [v-cloak] { visibility: hidden; }
+  .wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+  .muted { color: var(--ink-2); }
+  .grad { background: linear-gradient(100deg, #ff6a3d 5%, #ff4f8b 40%, #7c5cff 72%, #14b8a6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--grain-o); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); z-index: 1; }
+
+  /* illustration tokens: every illustration follows the theme */
+  .ill-shadow { fill: var(--ill-shadow); }
+  .ill-whisker { stroke: var(--ill-whisker); fill: none; }
+  .ill-card { fill: var(--ill-card); stroke: var(--ill-card-line); stroke-width: 1.5; }
+  .ill-card-fill { fill: var(--ill-card); }
+  .ill-text { fill: var(--ill-text); }
+  .ill-dash { stroke: var(--ill-dash); fill: none; }
+  .ill-z { fill: var(--ill-z); }
+  .ill-eye { fill: var(--ill-eye); }
+  .art { display: block; width: 100%; height: auto; overflow: visible; }
+  .spark { animation: twinkle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .spark.s2 { animation-delay: -1.3s; }
+  @keyframes twinkle { 50% { transform: scale(.6) rotate(30deg); opacity: .55; } }
+  .mascot .tail { transform-box: view-box; transform-origin: 262px 286px; animation: wag 3.4s ease-in-out infinite; }
+  @keyframes wag { 50% { transform: rotate(-6deg); } }
+  .mascot .tag { transform-box: view-box; transform-origin: 190px 182px; animation: swing 3s ease-in-out infinite; }
+  @keyframes swing { 50% { transform: rotate(10deg); } }
+  .leaper { animation: leap 3.2s ease-in-out infinite; }
+  @keyframes leap { 50% { translate: 0 -10px; } }
+
+  /* ------------------------------------------------------------------ header */
+  .bar { position: sticky; top: 0; z-index: 50; transition: background-color .3s, box-shadow .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: .75rem; height: 76px; transition: height .3s; }
+  .bar.scrolled { background: color-mix(in oklab, var(--bg) 74%, transparent); backdrop-filter: saturate(1.5) blur(16px); -webkit-backdrop-filter: saturate(1.5) blur(16px); border-bottom-color: var(--line); box-shadow: 0 10px 30px -22px rgb(0 0 0 / .4); }
+  .bar.scrolled .wrap { height: 60px; }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; font: 800 1.25rem var(--font-display); letter-spacing: -.03em; color: var(--ink); }
+  .brand .mark { width: 36px; height: 36px; filter: drop-shadow(0 6px 10px rgb(13 148 136 / .35)); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+  .brand:hover .mark { transform: rotate(-8deg) scale(1.08); }
+  .brand b { color: var(--coral); font-weight: 800; }
+  .nav { display: flex; gap: .15rem; padding: .3rem; border-radius: 15px; background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .nav a { color: var(--ink-2); padding: .45rem .85rem; border-radius: 10px; font-weight: 500; font-size: .92rem; transition: color .2s, background-color .2s; }
+  .nav a:hover { color: var(--ink); background: color-mix(in oklab, var(--ink) 7%, transparent); }
+  .tools { display: flex; align-items: center; gap: .5rem; }
+  .icon-btn { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; color: var(--ink-2); border: 1px solid var(--line); background: var(--card); cursor: pointer; transition: color .2s, transform .2s, border-color .2s; }
+  .icon-btn:hover { color: var(--ink); border-color: color-mix(in oklab, var(--coral) 60%, transparent); transform: translateY(-1px); }
+  .icon-btn svg { width: 20px; height: 20px; }
+
+  .switch { position: relative; flex: none; width: 66px; height: 38px; border-radius: 99px; border: 1px solid var(--line-2); background: var(--switch-bg); cursor: pointer; padding: 0; box-shadow: inset 0 2px 6px rgb(0 0 0 / .1); }
+  .switch .knob { position: absolute; top: 4px; left: 4px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #e0661f; box-shadow: 0 4px 12px rgb(0 0 0 / .25); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1), background-color .3s, color .3s; }
+  .switch[aria-checked="true"] .knob { transform: translateX(28px); background: #1a1633; color: #ffd27a; }
+  .switch .knob svg { width: 16px; height: 16px; }
+  .switch .stars { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+  .switch .stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0; transition: opacity .4s; }
+  .switch[aria-checked="true"] .stars i { opacity: .85; }
+  .switch .stars i:nth-child(1) { left: 12px; top: 10px; } .switch .stars i:nth-child(2) { left: 20px; top: 22px; width: 2px; height: 2px; } .switch .stars i:nth-child(3) { left: 9px; top: 25px; width: 2px; height: 2px; }
+
+  .lb { position: relative; }
+  .lb-btn { display: inline-flex; align-items: center; gap: .4rem; height: 42px; padding: 0 .75rem; border-radius: 13px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; font: 600 .9rem var(--font-text); }
+  .lb-btn svg { width: 18px; height: 18px; }
+  .lb-btn .chev { display: inline-flex; transition: transform .25s; }
+  .lb-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .lb-list { position: absolute; right: 0; top: calc(100% + 10px); min-width: 220px; margin: 0; padding: .4rem; border-radius: 18px; background: var(--card-solid); border: 1px solid var(--line-2); box-shadow: var(--shadow-lg); list-style: none; z-index: 60; transform-origin: top right; animation: pop .18s ease-out; }
+  .lb-list:focus { outline: none; }
+  .lb-list:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+  .lb-opt { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem .75rem; border-radius: 12px; cursor: pointer; color: var(--ink); }
+  .lb-opt.active { background: color-mix(in oklab, var(--coral) 16%, transparent); }
+  .lb-opt small { color: var(--ink-3); font-family: var(--font-mono); }
+  .lb-opt svg { width: 16px; height: 16px; color: var(--coral); }
+  @keyframes pop { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
+
+  /* ------------------------------------------------------------------ icon tiles */
+  .tile { display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 15px; color: #fff; background: linear-gradient(140deg, #ffa36b, #ff5470); box-shadow: 0 10px 22px -10px rgb(255 84 112 / .75), inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -8px 14px rgb(120 0 40 / .18); position: relative; transition: transform .4s cubic-bezier(.3, 1.4, .5, 1); }
+  .tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at 28% 18%, rgb(255 255 255 / .55), transparent 52%); pointer-events: none; }
+  .tile svg { width: 22px; height: 22px; position: relative; z-index: 1; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .2)); }
+  .tile.teal { background: linear-gradient(140deg, #6ff0dc, #0d9488); box-shadow: 0 10px 22px -10px rgb(13 148 136 / .75), inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -8px 14px rgb(0 60 60 / .2); }
+  .tile.violet { background: linear-gradient(140deg, #b69cff, #6d28d9); box-shadow: 0 10px 22px -10px rgb(109 40 217 / .75), inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -8px 14px rgb(40 0 90 / .22); }
+  .tile.gold { background: linear-gradient(140deg, #ffe58f, #f59e0b); color: #5a3300; box-shadow: 0 10px 22px -10px rgb(245 158 11 / .75), inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -8px 14px rgb(120 60 0 / .15); }
+  .tile.gold svg { filter: none; }
+  .tile.pink { background: linear-gradient(140deg, #ffb1dc, #db2777); box-shadow: 0 10px 22px -10px rgb(219 39 119 / .75), inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -8px 14px rgb(100 0 40 / .2); }
+  .tile.sky { background: linear-gradient(140deg, #8fdcff, #2563eb); box-shadow: 0 10px 22px -10px rgb(37 99 235 / .75), inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -8px 14px rgb(0 30 100 / .2); }
+  .tile.sm { width: 28px; height: 28px; border-radius: 9px; } .tile.sm svg { width: 15px; height: 15px; }
+  .tile.lg { width: 56px; height: 56px; border-radius: 18px; } .tile.lg svg { width: 26px; height: 26px; }
+
+  /* ------------------------------------------------------------------ hero */
+  .herox { position: relative; isolation: isolate; overflow: hidden; margin-top: -76px; padding-top: 76px; }
+  .aurora { position: absolute; inset: -30% -20% -10%; z-index: -3; opacity: var(--aurora-o); filter: blur(80px) saturate(1.15); }
+  .aurora i { position: absolute; border-radius: 50%; animation: drift 24s ease-in-out infinite alternate; }
+  .aurora i:nth-child(1) { width: 48vw; height: 48vw; left: 2vw; top: 6%; background: var(--aurora-1); }
+  .aurora i:nth-child(2) { width: 42vw; height: 42vw; right: 0; top: 0; background: var(--aurora-2); animation-duration: 28s; animation-delay: -8s; }
+  .aurora i:nth-child(3) { width: 36vw; height: 36vw; left: 34vw; top: 34%; background: var(--aurora-3); animation-duration: 32s; animation-delay: -14s; }
+  .aurora i:nth-child(4) { width: 22vw; height: 22vw; left: 62vw; top: 56%; background: var(--aurora-4); animation-duration: 20s; }
+  @keyframes drift { 50% { transform: translate(5vw, 4vh) scale(1.12); } 100% { transform: translate(-4vw, 7vh) scale(.92); } }
+  .hero-grid { position: absolute; inset: 0; z-index: -2; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%); }
+  .hero-in { position: relative; z-index: 2; display: grid; grid-template-columns: 1.02fr 1fr; gap: 3rem; align-items: center; padding-block: clamp(3rem, 7vw, 6rem) clamp(4.5rem, 9vw, 8rem); }
+  .pill { display: inline-flex; align-items: center; gap: .55rem; padding: .3rem .95rem .3rem .3rem; border-radius: 99px; background: var(--card); border: 1px solid var(--line-2); font-size: .86rem; font-weight: 600; color: var(--ink-2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: var(--shadow); max-width: 100%; }
+  .pill .tile { border-radius: 50%; }
+  h1.h1 { font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: .96; letter-spacing: -.045em; font-weight: 800; margin-top: 1.4rem; }
+  h1.h1 .grad { display: inline-block; padding-bottom: .08em; }
+  .sub { font-size: clamp(1.06rem, 1.6vw, 1.25rem); color: var(--ink-2); max-width: 35rem; margin-top: 1.4rem; line-height: 1.6; }
+  .sub strong { color: var(--ink); font-weight: 700; }
+  .ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+  .btn-x { display: inline-flex; align-items: center; gap: .55rem; height: 54px; padding: 0 1.45rem; border-radius: 16px; font: 700 1rem var(--font-text); border: 1px solid var(--line-2); background: var(--card); color: var(--ink); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: transform .2s, box-shadow .25s, border-color .2s; box-shadow: var(--shadow); }
+  .btn-x:hover { transform: translateY(-2px); border-color: color-mix(in oklab, var(--coral) 60%, transparent); }
+  .btn-x.primary { border: 0; color: #fff; background: linear-gradient(120deg, #ff6a3d, #ff4f7b 55%, #8b5cf6); box-shadow: 0 12px 30px -10px rgb(255 90 80 / .7), inset 0 1px 0 rgb(255 255 255 / .35); }
+  .btn-x.primary:hover { box-shadow: 0 18px 40px -12px rgb(255 90 80 / .85), inset 0 1px 0 rgb(255 255 255 / .35); }
+  .btn-x svg { width: 19px; height: 19px; }
+  .install { display: inline-flex; align-items: center; gap: .7rem; margin-top: 1.3rem; padding: .35rem .35rem .35rem 1rem; border-radius: 15px; background: var(--card); border: 1px solid var(--line-2); font: 500 .95rem var(--font-mono); color: var(--ink); box-shadow: var(--shadow); max-width: 100%; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .install .p { color: var(--teal); font-weight: 700; }
+  .copy { display: inline-flex; align-items: center; gap: .4rem; height: 36px; padding: 0 .8rem; border-radius: 11px; background: color-mix(in oklab, var(--ink) 8%, transparent); color: var(--ink); border: 0; cursor: pointer; font: 600 .82rem var(--font-text); transition: background-color .2s, color .2s, transform .2s; }
+  .copy:hover { background: color-mix(in oklab, var(--coral) 22%, transparent); }
+  .copy.done { background: color-mix(in oklab, #22c55e 22%, transparent); color: var(--ok); transform: scale(1.04); }
+  .copy svg { width: 15px; height: 15px; }
+
+  .stage { --px: 0; --py: 0; --sy: 0; position: relative; perspective: 1400px; min-height: 500px; }
+  .stage .beam { position: absolute; inset: -12% -18%; background: var(--beam); z-index: -1; animation: breathe 6s ease-in-out infinite; }
+  .stage .beam::after { content: ""; position: absolute; left: 50%; top: -30%; width: 38%; height: 150%; transform: translateX(-50%) rotate(18deg); background: linear-gradient(180deg, rgb(255 255 255 / .55), transparent 70%); filter: blur(30px); opacity: .5; }
+  @keyframes breathe { 50% { opacity: .75; transform: scale(1.05); } }
+  .stage .window { position: absolute; inset: 44px 0 auto 8%; transform: rotateY(calc(-13deg + var(--px) * 8deg)) rotateX(calc(6deg - var(--py) * 6deg)) translateY(calc(var(--sy) * -.05px)); transform-style: preserve-3d; transition: transform .3s ease-out; }
+  .stage .back { position: absolute; inset: 0 auto auto 18%; width: 74%; height: 230px; border-radius: 22px; background: linear-gradient(140deg, rgb(124 92 255 / .35), rgb(20 184 166 / .3)); border: 1px solid var(--line-2); transform: rotateY(-13deg) rotateX(6deg) translate3d(30px, -26px, -60px); filter: blur(.3px); }
+  .stage .float { position: absolute; display: flex; align-items: center; gap: .65rem; padding: .7rem 1rem .7rem .7rem; border-radius: 18px; background: var(--card-solid); border: 1px solid var(--line-2); box-shadow: var(--shadow-lg); font-size: .88rem; font-weight: 700; color: var(--ink); z-index: 3; }
+  .stage .float small { display: block; font-weight: 500; color: var(--ink-3); font-size: .74rem; }
+  .stage .float .tile { width: 38px; height: 38px; border-radius: 12px; }
+  .stage .float .tile svg { width: 19px; height: 19px; }
+  .stage .f1 { right: -3%; top: -4px; translate: calc(var(--px) * -18px) calc(var(--py) * -14px); animation: bob 7s ease-in-out infinite; }
+  .stage .f2 { right: 2%; bottom: 40px; translate: calc(var(--px) * -26px) calc(var(--py) * -18px); animation: bob 8s ease-in-out -3s infinite; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+  .stage .cat { position: absolute; left: -10%; bottom: -60px; width: 46%; z-index: 4; translate: calc(var(--px) * 22px) calc(var(--py) * 16px + var(--sy) * .05px); filter: drop-shadow(0 24px 24px rgb(0 0 0 / .16)); }
+  .stage .chipf { position: absolute; z-index: 2; font: 700 .8rem var(--font-mono); padding: .32rem .6rem; border-radius: 10px; background: var(--chip-bg); border: 1px solid var(--line-2); color: var(--syn-esc); box-shadow: var(--shadow); animation: bob 9s ease-in-out infinite; }
+  .dotp { position: absolute; width: 8px; height: 8px; border-radius: 50%; z-index: 2; animation: bob 6s ease-in-out infinite; }
+
+  /* ------------------------------------------------------------------ code windows */
+  .win { position: relative; border-radius: 20px; background: var(--code-bg); color: var(--code-ink); border: 1px solid var(--line-2); box-shadow: var(--shadow-lg); overflow: hidden; }
+  .win-bar { display: flex; align-items: center; gap: .8rem; min-height: 46px; padding: .5rem 1rem; background: var(--code-bar); border-bottom: 1px solid var(--code-line); }
+  .dots { display: flex; gap: 7px; flex: none; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 -1px 1px rgb(0 0 0 / .15); }
+  .dots i:nth-child(2) { background: #febc2e; } .dots i:nth-child(3) { background: #28c840; }
+  .win-title { font: 500 .8rem var(--font-mono); color: var(--code-gutter); }
+  .win-body { display: grid; grid-template-columns: auto minmax(0, 1fr); font: 400 .9rem/1.8 var(--font-mono); }
+  .win-body .ln { padding: 1rem .75rem 1rem 1rem; text-align: right; color: var(--code-gutter); user-select: none; border-right: 1px solid var(--code-line); font-size: .82rem; line-height: 1.62rem; }
+  .win-body pre { margin: 0; padding: 1rem 1.2rem; overflow-x: auto; background: transparent; color: inherit; font: inherit; }
+  .hero-win pre { min-height: 12.6rem; white-space: pre; }
+  .esc { color: var(--syn-esc); font-weight: 700; }
+  .t-k { color: var(--syn-k); } .t-s { color: var(--syn-s); } .t-c { color: var(--syn-c); font-style: italic; } .t-n { color: var(--syn-n); } .t-f { color: var(--syn-f); } .t-p { color: var(--syn-p); }
+  .caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; background: var(--coral); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .winstat { display: flex; flex-wrap: wrap; gap: .5rem; padding: .75rem 1rem; border-top: 1px solid var(--code-line); background: var(--code-bar); }
+  .ok-chip { display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .65rem; border-radius: 99px; font: 700 .76rem var(--font-text); background: color-mix(in oklab, #22c55e 16%, transparent); color: var(--ok); }
+  .ok-chip svg { width: 13px; height: 13px; }
+
+  /* ------------------------------------------------------------------ strip */
+  .strip { position: relative; z-index: 2; border-block: 1px solid var(--line); background: color-mix(in oklab, var(--bg-alt) 80%, transparent); }
+  .strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; padding-block: 2.2rem; }
+  .statx { display: flex; gap: .9rem; align-items: center; min-width: 0; }
+  .statx b { display: block; font: 800 clamp(1.5rem, 2.8vw, 2.1rem)/1.05 var(--font-display); letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .statx span.t { display: block; color: var(--ink-3); font-size: .86rem; margin-top: .2rem; }
+
+  /* ------------------------------------------------------------------ sections */
+  section { scroll-margin-top: 70px; }
+  .sec { padding-block: clamp(4.5rem, 10vw, 8rem); position: relative; }
+  .sec.alt { background: var(--bg-alt); }
+  .sec.deep { background: linear-gradient(180deg, var(--bg), var(--bg-deep) 45%, var(--bg)); }
+  .sec.dots-bg { background-image: radial-gradient(var(--line-2) 1px, transparent 1px); background-size: 22px 22px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: .55rem; font: 700 .78rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--coral); }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: currentColor; }
+  h2.h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; margin-top: .9rem; }
+  .lead { font-size: clamp(1.04rem, 1.5vw, 1.2rem); color: var(--ink-2); max-width: 44rem; margin-top: 1.1rem; line-height: 1.65; }
+  .head-center { text-align: center; display: grid; justify-items: center; }
+  .panel { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .panel.solid { background: var(--card-solid); }
+  .card-h { display: flex; align-items: center; gap: .9rem; }
+  .card-h h3 { font: 800 1.35rem var(--font-display); letter-spacing: -.02em; }
+
+  /* playground */
+  .pg { padding: clamp(1rem, 3vw, 2rem); margin-top: 3rem; }
+  .pg::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(140deg, rgb(255 122 69 / .8), transparent 30%, transparent 70%, rgb(20 184 166 / .8)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+  .pg-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem; }
+  .pgcol { display: grid; gap: 1.3rem; align-content: start; min-width: 0; }
+  .flabel { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font: 700 .74rem var(--font-text); text-transform: uppercase; letter-spacing: .09em; color: var(--ink-3); margin-bottom: .6rem; }
+  .flabel svg { width: 16px; height: 16px; color: var(--coral); }
+  .flabel .mono { text-transform: none; letter-spacing: 0; font-weight: 500; }
+  .editor { border-radius: 18px; overflow: hidden; border: 1px solid var(--line-2); background: var(--code-bg); transition: box-shadow .2s, border-color .2s; }
+  .editor:focus-within { border-color: var(--coral); box-shadow: 0 0 0 4px color-mix(in oklab, var(--coral) 22%, transparent); }
+  .editor .ln { padding-block: .9rem; line-height: 1.75; font-size: .95rem; }
+  .editor textarea { appearance: none; -webkit-appearance: none; display: block; resize: none; width: 100%; min-height: 7.6rem; padding: .9rem 1rem; border: 0; outline: none; background: transparent; color: var(--code-ink); font: 400 .95rem/1.75 var(--font-mono); caret-color: var(--coral); white-space: pre; overflow-x: auto; scrollbar-width: thin; }
+  .editor textarea::placeholder { color: var(--code-gutter); }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pchip { padding: .42rem .8rem; border-radius: 99px; border: 1px solid var(--line-2); background: var(--chip-bg); font: 500 .84rem var(--font-mono); cursor: pointer; color: var(--ink); transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .pchip:hover { border-color: var(--coral); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .seg { display: inline-flex; padding: 4px; gap: 4px; border-radius: 14px; background: color-mix(in oklab, var(--ink) 6%, transparent); border: 1px solid var(--line); }
+  .seg [role="radio"] { min-width: 3.6rem; padding: .45rem .9rem; border-radius: 10px; border: 0; background: transparent; color: var(--ink-2); font: 600 .9rem var(--font-mono); cursor: pointer; transition: color .2s, background-color .25s, box-shadow .25s; }
+  .seg [role="radio"][aria-checked="true"] { background: var(--card-solid); color: var(--ink); box-shadow: var(--shadow); }
+  .result { border-radius: 16px; padding: 1rem 1.1rem; background: var(--code-bg); color: var(--code-ink); border: 1px solid var(--line-2); font: 400 .95rem/1.65 var(--font-mono); word-break: break-all; white-space: pre-wrap; min-height: 3.4rem; }
+  .badge-x { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .6rem; border-radius: 99px; font: 700 .72rem var(--font-text); letter-spacing: .02em; text-transform: none; }
+  .badge-x.ok { background: color-mix(in oklab, #22c55e 18%, transparent); color: var(--ok); }
+  .badge-x.bad { background: color-mix(in oklab, #ef4444 18%, transparent); color: var(--bad); }
+  .proof { display: grid; gap: .6rem; }
+  .proof > div { display: grid; gap: .5rem; padding: .8rem 1rem; border-radius: 14px; background: color-mix(in oklab, var(--ink) 4%, transparent); border: 1px solid var(--line); }
+  .proof .pc { font: .82rem/1.5 var(--font-mono); word-break: break-all; color: var(--ink-2); }
+  .tokens { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .tok { display: grid; gap: 3px; padding: .45rem .6rem; border-radius: 12px; border: 1px solid var(--line-2); background: var(--card-solid); text-align: center; min-width: 3rem; animation: pop .25s ease-out; }
+  .tok .src { font: 600 1rem var(--font-mono); color: var(--ink); }
+  .tok .dst { font: 600 .76rem var(--font-mono); color: var(--ink-3); }
+  .tok.k-lead { border-color: #f59e0b; background: color-mix(in oklab, #f59e0b 12%, var(--card-solid)); } .tok.k-lead .dst { color: var(--dst-lead); }
+  .tok.k-syntax { border-color: var(--coral); background: color-mix(in oklab, var(--coral) 12%, var(--card-solid)); } .tok.k-syntax .dst { color: var(--dst-syntax); }
+  .tok.k-control, .tok.k-space { border-color: var(--teal); background: color-mix(in oklab, var(--teal) 12%, var(--card-solid)); } .tok.k-control .dst, .tok.k-space .dst { color: var(--dst-teal); }
+  .tok.k-punct { border-color: var(--violet); background: color-mix(in oklab, var(--violet) 12%, var(--card-solid)); } .tok.k-punct .dst { color: var(--dst-violet); }
+  .tok.k-surrogate { border-color: #ef4444; background: color-mix(in oklab, #ef4444 12%, var(--card-solid)); } .tok.k-surrogate .dst { color: var(--dst-red); }
+  .keyx { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .82rem; color: var(--ink-3); margin-top: 1rem; }
+  .keyx i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: .35rem; vertical-align: middle; }
+  .empty { display: flex; align-items: center; gap: 1rem; color: var(--ink-3); font-size: .95rem; }
+  .empty .sleepy { width: 150px; flex: none; }
+
+  /* bento */
+  .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.2rem; margin-top: 3.2rem; }
+  .bento .panel { padding: 1.7rem; overflow: hidden; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, border-color .3s; }
+  .bento .panel:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--line-2); }
+  .bento .panel:hover .tile, .point:hover .tile { transform: rotate(-8deg) scale(1.08); }
+  .bento h3 { font: 800 1.3rem var(--font-display); letter-spacing: -.02em; margin-top: 1.1rem; }
+  .bento p { color: var(--ink-2); margin-top: .45rem; line-height: 1.6; }
+  .b-a { grid-column: span 4; }
+  .b-b { grid-column: span 2; }
+  .b-c, .b-d, .b-e { grid-column: span 2; }
+  .b-f { grid-column: span 6; display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: 2rem; align-items: center; background: linear-gradient(120deg, color-mix(in oklab, var(--coral) 10%, var(--card-solid)), var(--card-solid) 50%, color-mix(in oklab, var(--teal) 10%, var(--card-solid))); }
+  .b-a::after { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 122 69 / .22), transparent); pointer-events: none; }
+  .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin-top: 1.5rem; }
+  .rule { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .6rem .8rem; border-radius: 13px; background: var(--card-solid); border: 1px solid var(--line); font: 500 .85rem var(--font-mono); box-shadow: 0 1px 2px rgb(0 0 0 / .04); }
+  .rule b { color: var(--ink); font-weight: 600; }
+  .rule span { color: var(--syn-esc); font-weight: 700; }
+  .rule:nth-child(3n+2) span { color: var(--dst-teal); } .rule:nth-child(3n) span { color: var(--dst-violet); }
+  .live { margin-top: 1.4rem; display: grid; gap: .6rem; }
+  .lane { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .7rem .9rem; border-radius: 14px; border: 1px dashed var(--line-2); font: 500 .84rem var(--font-mono); color: var(--ink-3); }
+  .lane.on { border-style: solid; border-color: var(--teal); background: color-mix(in oklab, var(--teal) 12%, transparent); color: var(--ink); font-weight: 700; }
+  .lane .dot { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--line-2); }
+  .lane.on .dot { background: var(--teal); animation: ping 2s ease-in-out infinite; }
+  @keyframes ping { 0%, 100% { box-shadow: 0 0 0 0 rgb(20 184 166 / .5); } 50% { box-shadow: 0 0 0 7px rgb(20 184 166 / 0); } }
+  .ctx { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.1rem; }
+  .ctx code { padding: .3rem .55rem; border-radius: 9px; background: var(--card-solid); border: 1px solid var(--line); font-size: .82rem; color: var(--ink); }
+  .files { display: flex; gap: .5rem; margin-top: 1.1rem; flex-wrap: wrap; }
+  .files span { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .6rem; border-radius: 10px; font: 600 .78rem var(--font-mono); background: var(--card-solid); border: 1px solid var(--line); }
+  .files i { width: 8px; height: 8px; border-radius: 2px; background: #f7df1e; } .files span:nth-child(2) i { background: #ff7a45; } .files span:nth-child(3) i { background: #3178c6; }
+  .b-f .big { font: 800 clamp(2.8rem, 6vw, 4.4rem)/1 var(--font-display); letter-spacing: -.05em; white-space: nowrap; }
+
+  /* why */
+  .why-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
+  .why-art { position: relative; padding: 2rem; border-radius: 32px; background: radial-gradient(80% 70% at 50% 40%, color-mix(in oklab, var(--violet) 16%, transparent), transparent); }
+  .points { display: grid; gap: 1rem; margin-top: 2rem; }
+  .point { display: flex; gap: 1rem; padding: 1.1rem; border-radius: 20px; background: var(--card); border: 1px solid var(--line); transition: transform .3s, box-shadow .3s; }
+  .point:hover { transform: translateX(6px); box-shadow: var(--shadow); }
+  .point h3 { font: 800 1.12rem var(--font-display); letter-spacing: -.01em; }
+  .point p { color: var(--ink-2); margin-top: .3rem; line-height: 1.6; }
+  p code, td code, li code, dd code { font-size: .86em; padding: .12em .38em; border-radius: 6px; background: color-mix(in oklab, var(--ink) 8%, transparent); }
+
+  /* docs */
+  .docs-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.6rem; margin-top: 3rem; align-items: start; }
+  .codetabs { display: flex; gap: .2rem; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+  .codetabs [role="tab"] { padding: .42rem .85rem; border-radius: 9px; border: 0; background: transparent; color: var(--code-gutter); font: 600 .84rem var(--font-text); cursor: pointer; white-space: nowrap; transition: color .2s, background-color .2s; }
+  .codetabs [role="tab"]:hover { color: var(--code-ink); }
+  .codetabs [role="tab"][aria-selected="true"] { background: var(--code-bg); color: var(--code-ink); box-shadow: 0 1px 3px rgb(0 0 0 / .14); }
+  [role="tabpanel"]:focus-visible { outline-offset: -3px; }
+  .api { padding: 1.8rem; }
+  .api dt { font: 600 .92rem var(--font-mono); margin-top: 1.3rem; padding: .6rem .85rem; border-radius: 12px; background: color-mix(in oklab, var(--coral) 11%, transparent); border: 1px solid color-mix(in oklab, var(--coral) 25%, transparent); color: var(--ink); overflow-wrap: anywhere; }
+  .api dd { color: var(--ink-2); margin: .6rem 0 0; line-height: 1.6; }
+
+  .howto { margin-top: 2.4rem; }
+  .howto h3 { font: 800 1.35rem var(--font-display); letter-spacing: -.02em; }
+  .steps { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; counter-reset: s; }
+  .steps li { display: flex; gap: .9rem; padding: 1.2rem; border-radius: 20px; background: var(--card-solid); border: 1px solid var(--line); box-shadow: var(--shadow); min-width: 0; }
+  .steps .num { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 11px; font: 800 1rem var(--font-display); color: #fff; background: linear-gradient(140deg, #ffa36b, #ff5470); box-shadow: inset 0 1px 0 rgb(255 255 255 / .45); }
+  .steps li:nth-child(2) .num { background: linear-gradient(140deg, #6ff0dc, #0d9488); } .steps li:nth-child(3) .num { background: linear-gradient(140deg, #b69cff, #6d28d9); }
+  .steps li > div { min-width: 0; }
+  .steps p { color: var(--ink-2); line-height: 1.55; }
+  .steps code { display: block; margin-top: .6rem; padding: .45rem .65rem; border-radius: 10px; background: var(--code-bg); border: 1px solid var(--line-2); color: var(--code-ink); font-size: .82rem; overflow-x: auto; white-space: nowrap; }
+
+  /* bench */
+  .bench-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.4rem; margin-top: 3rem; }
+  .chart { width: 100%; height: auto; }
+  .chart .lbl { font: 500 13px var(--font-text); fill: var(--ink-2); }
+  .chart .val { font: 700 12px var(--font-mono); fill: var(--ink); }
+  .chart .grp { font: 800 15px var(--font-display); fill: var(--ink); }
+  .chart .track { fill: color-mix(in oklab, var(--ink) 6%, transparent); }
+  .chart rect.bar { transform-box: fill-box; transform-origin: left center; }
+  .js .reveal:not(.in) .chart rect.bar { transform: scaleX(0); }
+  .reveal.in .chart rect.bar { animation: grow 1.4s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes grow { from { transform: scaleX(0); } }
+  .size-nums { display: grid; gap: 1rem; margin-top: 1.4rem; }
+  .size-nums div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: .8rem; border-bottom: 1px solid var(--line); }
+  .size-nums b { font: 800 2rem/1 var(--font-display); letter-spacing: -.03em; }
+  .size-nums span { color: var(--ink-3); }
+  .tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .92rem; }
+  .tbl th, .tbl td { padding: .85rem 1rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .tbl th { font: 700 .74rem var(--font-text); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); }
+  .tbl td.m { font-family: var(--font-mono); font-size: .84rem; word-break: break-all; }
+  .tbl .hl { background: color-mix(in oklab, var(--coral) 9%, transparent); }
+  .tbl th.hl { color: var(--coral); border-radius: 14px 14px 0 0; }
+  .tbl tr:last-child td.hl { border-radius: 0 0 14px 14px; }
+  .mk { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; margin-right: .5rem; vertical-align: -5px; }
+  .mk svg { width: 12px; height: 12px; }
+  .mk.y { background: linear-gradient(140deg, #4ade80, #16a34a); color: #fff; box-shadow: 0 3px 8px -2px rgb(22 163 74 / .6); }
+  .mk.n { background: linear-gradient(140deg, #fb7185, #dc2626); color: #fff; box-shadow: 0 3px 8px -2px rgb(220 38 38 / .6); }
+  .scroll-x { overflow-x: auto; }
+  .tbl td:first-child { white-space: nowrap; }
+  .cmp td.m { white-space: nowrap; word-break: normal; }
+
+  /* faq */
+  .faq-list details { border-radius: 20px; background: var(--card-solid); border: 1px solid var(--line); margin-bottom: .8rem; transition: box-shadow .3s, border-color .3s; }
+  .faq-list details[open] { box-shadow: var(--shadow); border-color: var(--line-2); }
+  .faq-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.15rem 1.3rem; font: 700 1.08rem var(--font-display); letter-spacing: -.01em; border-radius: 20px; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary .tile { transition: transform .3s; }
+  .faq-list details[open] summary .tile { transform: rotate(180deg); }
+  .faq-list details p { padding: 0 1.3rem 1.3rem; color: var(--ink-2); line-height: 1.7; }
+
+  /* closing band: a fixed deep palette in both themes */
+  .band { position: relative; overflow: hidden; isolation: isolate; border-radius: 34px; padding: clamp(2rem, 5vw, 4rem); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem; align-items: center; background: linear-gradient(130deg, #2a1550, #4a1d5e 45%, #0f4c4a); color: #fff; box-shadow: var(--shadow-lg); }
+  .band::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(40% 60% at 12% 15%, rgb(255 122 69 / .55), transparent), radial-gradient(40% 60% at 92% 92%, rgb(20 184 166 / .5), transparent); }
+  .band h2 { color: #fff; }
+  .band .install { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .22); color: #fff; box-shadow: none; }
+  .band .install .p { color: #5eead4; }
+  .band .copy { background: rgb(255 255 255 / .14); color: #fff; }
+  .band .copy.done { color: #bbf7d0; }
+  .band .btn-x:not(.primary) { background: rgb(255 255 255 / .1); color: #fff; border-color: rgb(255 255 255 / .25); }
+  .band .ill-shadow { fill: rgb(0 0 0 / .3); }
+  .band .ill-dash { stroke: rgb(255 255 255 / .45); }
+
+  /* footer */
+  footer { border-top: 1px solid var(--line); background: var(--bg-alt); }
+  .foot { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 2rem; padding-block: 4rem 2.4rem; }
+  .foot h4 { font: 700 .76rem var(--font-text); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 1rem; }
+  .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .foot a { color: var(--ink-2); display: inline-flex; align-items: center; gap: .5rem; transition: color .2s; }
+  .foot a:hover { color: var(--coral); }
+  .foot a svg { width: 16px; height: 16px; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.4rem 2.4rem; border-top: 1px solid var(--line); color: var(--ink-3); font-size: .9rem; }
+  .legal a { color: var(--ink); font-weight: 600; }
+  .legal a:hover { color: var(--coral); }
+
+  /* reveal */
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .9s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 90ms); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* responsive */
+  @media (max-width: 1020px) {
+    .hero-in, .why-grid, .docs-grid, .bench-grid, .band { grid-template-columns: minmax(0, 1fr); }
+    .stage { min-height: 460px; max-width: 640px; width: 100%; margin-inline: auto; }
+    .stage .cat { left: -4%; width: 40%; bottom: -50px; }
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .b-a, .b-f { grid-column: span 2; }
+    .b-b, .b-c, .b-d, .b-e { grid-column: span 1; }
+    .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .foot > :first-child { grid-column: span 2; }
+    .nav { display: none; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .why-art { max-width: 560px; margin-inline: auto; width: 100%; }
+  }
+  @media (max-width: 720px) {
+    .pg-grid { grid-template-columns: minmax(0, 1fr); }
+    .strip .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bento { grid-template-columns: minmax(0, 1fr); }
+    .b-a, .b-b, .b-c, .b-d, .b-e, .b-f { grid-column: span 1; }
+    .b-f { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .b-f .art { max-width: 150px; }
+    .stage { min-height: 560px; }
+    .stage .window { inset: 34px 0 auto 0; }
+    .stage .back { display: none; }
+    .stage .window { z-index: 5; }
+    .stage .cat { width: 44%; left: 0; bottom: 0; }
+    .stage .f1 { right: 0; top: -12px; }
+    .stage .f2 { right: 0; bottom: 6px; }
+  }
+  @media (max-width: 480px) {
+    .wrap { width: calc(100% - 2rem); }
+    .bar .icon-btn { display: none; }
+    .win-body .ln { display: none; }
+    .win-body { grid-template-columns: minmax(0, 1fr); }
+    .install { font-size: .82rem; padding-left: .75rem; }
+    .stage { min-height: 520px; }
+    .stage .chipf, .dotp { display: none; }
+    .stage .f2 small { display: none; }
+    .btn-x { height: 50px; padding: 0 1.1rem; }
+    .strip .wrap { gap: 1.2rem .8rem; }
+    .statx .tile { width: 40px; height: 40px; border-radius: 13px; }
+    .foot { grid-template-columns: minmax(0, 1fr); }
+    .foot > :first-child { grid-column: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .js .reveal { opacity: 1; transform: none; }
+    .js .reveal:not(.in) .chart rect.bar { transform: none; }
+  }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","name":"escapecat","image":"https://kwy404.github.io/escapecat/og.png","description":"Polyfill de RegExp.escape para JavaScript: escape qualquer string para uma expressão regular exatamente como o RegExp.escape do ES2025. Cerca de 1 KB.","url":"https://kwy404.github.io/escapecat/pt/","codeRepository":"https://github.com/kwy404/escapecat","programmingLanguage":"JavaScript","runtimePlatform":["Node.js","Bun","Deno","Web browsers"],"license":"https://opensource.org/licenses/MIT","version":"0.1.0","inLanguage":"pt-BR","author":{"@type":"Person","name":"Alexandre Kohler","url":"https://github.com/kwy404"}},{"@type":"FAQPage","inLanguage":"pt-BR","mainEntity":[{"@type":"Question","name":"Por que não usar simplesmente RegExp.escape?","acceptedAnswer":{"@type":"Answer","text":"Use, se todas as engines que você suporta tiverem o método. O escapecat é para o resto: Node 18 a 22, navegadores antigos e runtimes cuja versão nativa não segue a especificação. Em engines com uma função nativa correta, o escapecat simplesmente a chama."}},{"@type":"Question","name":"Por que a primeira letra vira \\x61?","acceptedAnswer":{"@type":"Answer","text":"Para que o resultado possa vir depois de qualquer coisa. Depois de \\c, \\0 ou de uma backreference como \\1, uma letra ou um dígito sem escape mudaria o significado do escape anterior. A especificação escapa o primeiro caractere por esse motivo."}},{"@type":"Question","name":"É um polyfill?","acceptedAnswer":{"@type":"Answer","text":"É um ponyfill: importá-lo não altera nada global. Chame install() se quiser que RegExp.escape seja definido."}},{"@type":"Question","name":"Preciso de uma função separada para classes de caracteres?","acceptedAnswer":{"@type":"Answer","text":"Não. A saída de RegExp.escape já é válida dentro de [...], com ou sem as flags u e v, então o escapecat não inclui nenhuma função auxiliar extra."}},{"@type":"Question","name":"As mensagens de erro são as mesmas da versão nativa?","acceptedAnswer":{"@type":"Answer","text":"O tipo de erro é o mesmo (TypeError). No caminho nativo você recebe a mensagem da engine; no caminho portável, uma mensagem no formato RegExp.escape: argument must be a string, got number."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"escapecat","item":"https://kwy404.github.io/escapecat/"},{"@type":"ListItem","position":2,"name":"Português (Brasil)","item":"https://kwy404.github.io/escapecat/pt/"}]}]}</script>
+</head>
+<body class="antialiased">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../pt/" aria-label="escapecat"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="kfur" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#ffa572"/><stop offset=".55" stop-color="#ff7a45"/><stop offset="1" stop-color="#e2541f"/>
+    </linearGradient>
+    <radialGradient id="khead" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffb488"/><stop offset=".6" stop-color="#ff7d48"/><stop offset="1" stop-color="#e9592a"/>
+    </radialGradient>
+    <linearGradient id="kbelly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1e6"/><stop offset="1" stop-color="#ffd2b5"/>
+    </linearGradient>
+    <linearGradient id="kear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9fb4"/><stop offset="1" stop-color="#ffc9b0"/>
+    </linearGradient>
+    <linearGradient id="ktail" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2541f"/><stop offset=".8" stop-color="#ff8a55"/><stop offset="1" stop-color="#ffc39e"/>
+    </linearGradient>
+    <linearGradient id="kbr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0d7f73"/>
+    </linearGradient>
+    <linearGradient id="kbrside" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0a4f4a"/>
+    </linearGradient>
+    <linearGradient id="ktag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#f6b93b"/>
+    </linearGradient>
+    <radialGradient id="kglass" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".5" stop-color="#bff3ff" stop-opacity=".25"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".15"/>
+    </radialGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#kbr)"/>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="none" stroke="#fff" stroke-opacity=".35"/>
+  <path d="M14 14 H24 V18 H18 V46 H24 V50 H14 Z" fill="#0a4f4a" opacity=".55"/>
+  <g transform="translate(36 38) scale(.3)"><g>
+    <path d="M-58 -10 L-62 -72 Q-60 -78 -54 -74 L-18 -44 Z" fill="url(#khead)"/>
+    <path d="M58 -10 L62 -72 Q60 -78 54 -74 L18 -44 Z" fill="url(#khead)"/>
+    <path d="M-50 -22 L-53 -62 L-26 -42 Z" fill="url(#kear)"/>
+    <path d="M50 -22 L53 -62 L26 -42 Z" fill="url(#kear)"/>
+    <ellipse cx="0" cy="0" rx="64" ry="52" fill="url(#khead)"/>
+    <ellipse cx="-22" cy="-30" rx="24" ry="9" fill="#fff" opacity=".22" transform="rotate(-18 -22 -30)"/>
+    <path d="M-8 -48 q2 10 0 16 M0 -50 q2 11 0 18 M8 -48 q2 10 0 16" stroke="#e2541f" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".7"/>
+    <ellipse cx="0" cy="26" rx="30" ry="18" fill="url(#kbelly)" opacity=".9"/>
+    <ellipse cx="-23" cy="2" rx="11" ry="13.5" class="ill-eye"/><ellipse cx="23" cy="2" rx="11" ry="13.5" class="ill-eye"/>
+      <ellipse cx="-23" cy="4" rx="5" ry="9" fill="#2b1f4a"/><ellipse cx="23" cy="4" rx="5" ry="9" fill="#2b1f4a"/>
+      <circle cx="-19" cy="-3" r="4" fill="#fff"/><circle cx="27" cy="-3" r="4" fill="#fff"/>
+      <circle cx="-26" cy="8" r="1.8" fill="#fff" opacity=".8"/><circle cx="20" cy="8" r="1.8" fill="#fff" opacity=".8"/>
+    <ellipse cx="-40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <ellipse cx="40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <path d="M-6 16 Q0 13 6 16 Q3 22 0 23 Q-3 22 -6 16 Z" fill="#ff6f91"/>
+    <path d="M0 23 Q-5 30 -11 27 M0 23 Q6 31 13 26" fill="none" stroke="#2b1f4a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-30 22 L-70 14 M-30 27 L-68 30 M30 22 L70 14 M30 27 L68 30" class="ill-whisker" stroke-width="1.8" stroke-linecap="round"/>
+  </g></g>
+</svg><span>escape<b>cat</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#playground">Playground</a>
+      <a href="#features">Recursos</a>
+      <a href="#docs">Documentação</a>
+      <a href="#bench">Benchmarks</a>
+      <a href="#faq">Perguntas</a>
+    </nav>
+    <div class="tools">
+      <div class="lb" v-data="{ open: false, active: 1 }" @focusout="ui.lbBlur($event, $el, (o, a) => { open = o; active = a })">
+        <button type="button" class="lb-btn" id="lang-btn" aria-haspopup="listbox" aria-controls="lang-list" :aria-expanded="open ? 'true' : 'false'" aria-label="Idioma: Português (Brasil)" @click="ui.lbToggle(open, (o, a) => { open = o; active = a })" @keydown="ui.lbKey($event, open, active, (o, a) => { open = o; active = a })">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-globe" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>PT</span><span class="chev"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-chevron-down" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></span>
+        </button>
+        <ul class="lb-list" role="listbox" id="lang-list" tabindex="-1" aria-label="Idioma" v-show="open" style="display:none" :aria-activedescendant="'lang-opt-' + active" @keydown="ui.lbKey($event, open, active, (o, a) => { open = o; active = a })">
+          <li role="option" id="lang-opt-0" aria-selected="false" :class="active === 0 ? 'lb-opt active' : 'lb-opt'" @click="ui.lbChoose(0, (o, a) => { open = o; active = a })" @mousemove="active = 0" lang="en"><span>English</span><small>EN</small></li>
+          <li role="option" id="lang-opt-1" aria-selected="true" :class="active === 1 ? 'lb-opt active' : 'lb-opt'" @click="ui.lbChoose(1, (o, a) => { open = o; active = a })" @mousemove="active = 1" lang="pt-BR"><span>Português (Brasil)</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></li>
+          <li role="option" id="lang-opt-2" aria-selected="false" :class="active === 2 ? 'lb-opt active' : 'lb-opt'" @click="ui.lbChoose(2, (o, a) => { open = o; active = a })" @mousemove="active = 2" lang="es"><span>Español</span><small>ES</small></li>
+          <li role="option" id="lang-opt-3" aria-selected="false" :class="active === 3 ? 'lb-opt active' : 'lb-opt'" @click="ui.lbChoose(3, (o, a) => { open = o; active = a })" @mousemove="active = 3" lang="ja"><span>日本語</span><small>JA</small></li>
+        </ul>
+      </div>
+      <div v-data="{ dark: ui.isDark() }">
+        <button type="button" class="switch" role="switch" :aria-checked="dark ? 'true' : 'false'" aria-checked="false" aria-label="Tema escuro" @click="dark = ui.toggleTheme()">
+          <span class="stars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="knob" aria-hidden="true"><span v-show="!dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-sun" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 4.5L12 2"/><path d="M19.5 12L22 12"/><path d="M12 19.5L12 22"/><path d="M4.5 12L2 12"/><path d="M17.66 6.34L18.72 5.28"/><path d="M17.66 17.66L18.72 18.72"/><path d="M6.34 17.66L5.28 18.72"/><path d="M6.34 6.34L5.28 5.28"/></svg></span><span v-show="dark" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-moon" aria-hidden="true" focusable="false"><path d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z"/><path d="M17 4.5Q17.3 6.7 19.5 7Q17.3 7.3 17 9.5Q16.7 7.3 14.5 7Q16.7 6.7 17 4.5Z"/></svg></span></span>
+        </button>
+      </div>
+      <a class="icon-btn" href="https://github.com/kwy404/escapecat" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-brand-github" aria-hidden="true" focusable="false"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="herox grain" aria-labelledby="hero-title">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="pill reveal"><span class="tile sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-sparkles" aria-hidden="true" focusable="false"><path d="M10 5Q10.96 12.04 18 13Q10.96 13.96 10 21Q9.04 13.96 2 13Q9.04 12.04 10 5Z"/><path d="M19 2Q19.36 4.64 22 5Q19.36 5.36 19 8Q18.64 5.36 16 5Q18.64 4.64 19 2Z"/></svg></span>RegExp.escape do ES2025, em todo lugar</span>
+      <h1 id="hero-title" class="h1 reveal" style="--i:1">Escape qualquer coisa. <span class="grad">Case exatamente.</span></h1>
+      <p class="sub reveal" style="--i:2"><strong>escapecat</strong> Um ponyfill fiel à especificação do novo método padrão. A mesma saída, caractere por caractere, em qualquer engine. Ele usa a função nativa quando ela existe e sai do caminho.</p>
+      <div class="ctas reveal" style="--i:3">
+        <a class="btn-x primary" href="#playground"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-flask" aria-hidden="true" focusable="false"><path d="M9 3h6"/><path d="M10 3v6.5L5 18.5A2 2 0 0 0 6.75 21.5h10.5A2 2 0 0 0 19 18.5L14 9.5V3"/><path d="M6.94 15h10.12"/></svg>Abrir o playground</a>
+        <a class="btn-x" href="#docs"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-book-open" aria-hidden="true" focusable="false"><path d="M12 7c-2-2-5-3-9-3v14c4 0 7 1 9 3 2-2 5-3 9-3V4c-4 0-7 1-9 3Z"/><path d="M12 7v14"/><path d="M6.25 9.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 9.5c-.9 0-1.7 .1-2.5 .4"/><path d="M6.25 13.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 13.5c-.9 0-1.7 .1-2.5 .4"/></svg>Ler a documentação</a>
+      </div>
+      <div class="reveal" style="--i:4"><div v-data="{ copied: false }"><div class="install"><span><span class="p" aria-hidden="true">$ </span>npm i escapecat</span>
+          <button type="button" :class="copied ? 'copy done' : 'copy'" aria-label="Copiar o comando de instalação" @click="ec.copy('npm i escapecat').then(() => { copied = true; setTimeout(() => { copied = false }, 1600) })"><span v-show="!copied"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-copy" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></span><span v-show="copied" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span><span>{ copied ? 'Copiado' : 'Copiar' }</span></button>
+          <span class="vh" aria-live="polite">{ copied ? 'Copiado' : '' }</span></div></div></div>
+    </div>
+    <div class="stage reveal" style="--i:2">
+      <div class="beam" aria-hidden="true"></div>
+      <div class="back" aria-hidden="true"></div>
+      <div class="window">
+        <div class="win hero-win" id="hero-demo" role="img" aria-label="Janela de código: escape() transforma textos de exemplo em padrões seguros, ao vivo.">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-title">demo.js</span></div>
+          <div class="win-body" aria-hidden="true"><div class="ln">1<br>2<br>3<br>4<br>5<br>6</div><pre><span class="t-k">import</span> <span class="t-p">{</span> escape <span class="t-p">}</span> <span class="t-k">from</span> <span class="t-s">'escapecat'</span><span class="t-p">;</span>
+
+<span class="t-k">const</span> input <span class="t-p">=</span> <span class="t-s" data-in>'(cats) &amp;&amp; [dogs]'</span><span class="caret"></span>
+<span class="t-f">escape</span><span class="t-p">(</span>input<span class="t-p">);</span>
+<span class="t-c">// escapado, pronto para new RegExp()</span>
+<span class="t-s" data-out>'<span class="esc">\(</span>cats<span class="esc">\)</span><span class="esc">\x20</span><span class="esc">\x26</span><span class="esc">\x26</span><span class="esc">\x20</span><span class="esc">\[</span>dogs<span class="esc">\]</span>'</span></pre></div>
+          <div class="winstat" aria-hidden="true"><span class="ok-chip"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-circle-check" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7.5 12l3 3 6-6"/></svg>Casa com a entrada literalmente</span><span class="ok-chip" data-native-badge hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg>Igual ao RegExp.escape nativo</span></div>
+        </div>
+      </div>
+      <div class="float f1" aria-hidden="true"><span class="tile teal"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-shield-check" aria-hidden="true" focusable="false"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/><path d="M8.5 12l2.5 2.5 5-5"/></svg></span><span>Fiel à especificação<small>ECMAScript 2025, 22.2.5.1</small></span></div>
+      <div class="float f2" aria-hidden="true"><span class="tile gold"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-feather" aria-hidden="true" focusable="false"><path d="M19.5 4.5C13 5 8.5 9 8 16c7-.5 11-5 11.5-11.5Z"/><path d="M3 21L15 9"/></svg></span><span>1.0 KB gzip<small>zero dependências</small></span></div>
+      <span class="chipf" aria-hidden="true" style="left:6%;top:-6px">&#92;x2d</span>
+      <span class="chipf" aria-hidden="true" style="left:46%;top:-26px;animation-delay:-2s">&#92;u2028</span>
+      <span class="chipf" aria-hidden="true" style="right:34%;bottom:-14px;animation-delay:-5s">&#92;$</span>
+      <span class="dotp" aria-hidden="true" style="left:2%;top:40%;background:#14b8a6"></span>
+      <span class="dotp" aria-hidden="true" style="right:-4%;top:46%;background:#7c5cff;animation-delay:-2s"></span>
+      <span class="dotp" aria-hidden="true" style="left:60%;bottom:-30px;background:#ff7a45;animation-delay:-4s"></span>
+      <div class="cat"><svg class="art mascot" viewBox="0 0 340 320" role="img" aria-label="The escapecat mascot, a ginger cat slipping out of a square bracket">
+  <defs>
+    <linearGradient id="mfur" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#ffa572"/><stop offset=".55" stop-color="#ff7a45"/><stop offset="1" stop-color="#e2541f"/>
+    </linearGradient>
+    <radialGradient id="mhead" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffb488"/><stop offset=".6" stop-color="#ff7d48"/><stop offset="1" stop-color="#e9592a"/>
+    </radialGradient>
+    <linearGradient id="mbelly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1e6"/><stop offset="1" stop-color="#ffd2b5"/>
+    </linearGradient>
+    <linearGradient id="mear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9fb4"/><stop offset="1" stop-color="#ffc9b0"/>
+    </linearGradient>
+    <linearGradient id="mtail" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2541f"/><stop offset=".8" stop-color="#ff8a55"/><stop offset="1" stop-color="#ffc39e"/>
+    </linearGradient>
+    <linearGradient id="mbr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0d7f73"/>
+    </linearGradient>
+    <linearGradient id="mbrside" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0a4f4a"/>
+    </linearGradient>
+    <linearGradient id="mtag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#f6b93b"/>
+    </linearGradient>
+    <radialGradient id="mglass" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".5" stop-color="#bff3ff" stop-opacity=".25"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".15"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="175" cy="300" rx="128" ry="13" class="ill-shadow"/>
+  <g transform="translate(28 40)"><g>
+    <path d="M0 0 H84 V40 H42 V210 H84 V250 H0 Z" fill="url(#mbrside)" transform="translate(12 -10)"/>
+    <path d="M0 0 H84 V40 H42 V210 H84 V250 H0 Z" fill="url(#mbr)"/>
+    <path d="M4 4 H80" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    <path d="M4 6 V244" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+  </g></g>
+  <path class="tail" d="M262 286 C318 280 330 220 300 196 C288 186 276 196 284 206" fill="none" stroke="url(#mtail)" stroke-width="20" stroke-linecap="round"/>
+  <path d="M118 296 C108 226 128 168 186 160 C246 152 284 200 284 252 C284 276 278 290 268 296 Z" fill="url(#mfur)"/>
+  <path d="M150 290 C146 246 160 210 192 206 C226 204 240 240 236 290 Z" fill="url(#mbelly)"/>
+  <path d="M138 190 C150 178 170 172 186 172" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M248 214 q10 8 12 22 M256 236 q8 8 8 20" stroke="#e2541f" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>
+  <g transform="translate(28 40)"><path d="M0 210 H84 V250 H0 Z" fill="url(#mbr)"/><path d="M4 214 H80" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></g>
+  <ellipse cx="128" cy="250" rx="20" ry="11" fill="#ffb385"/>
+  <path d="M118 250 v-5 M128 248 v-6 M138 250 v-5" stroke="#e2541f" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+  <ellipse cx="176" cy="294" rx="22" ry="10" fill="#ffc4a0"/><ellipse cx="222" cy="294" rx="22" ry="10" fill="#ffc4a0"/>
+  <path d="M138 176 Q190 196 240 172" fill="none" stroke="#14b8a6" stroke-width="9" stroke-linecap="round"/>
+  <g class="tag"><circle cx="190" cy="196" r="13" fill="url(#mtag)" stroke="#d98a12" stroke-width="1.5"/><text x="190" y="202" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="17" font-weight="700" fill="#7a4a00">\</text></g>
+  <g class="head" transform="translate(190 112)"><g>
+    <path d="M-58 -10 L-62 -72 Q-60 -78 -54 -74 L-18 -44 Z" fill="url(#mhead)"/>
+    <path d="M58 -10 L62 -72 Q60 -78 54 -74 L18 -44 Z" fill="url(#mhead)"/>
+    <path d="M-50 -22 L-53 -62 L-26 -42 Z" fill="url(#mear)"/>
+    <path d="M50 -22 L53 -62 L26 -42 Z" fill="url(#mear)"/>
+    <ellipse cx="0" cy="0" rx="64" ry="52" fill="url(#mhead)"/>
+    <ellipse cx="-22" cy="-30" rx="24" ry="9" fill="#fff" opacity=".22" transform="rotate(-18 -22 -30)"/>
+    <path d="M-8 -48 q2 10 0 16 M0 -50 q2 11 0 18 M8 -48 q2 10 0 16" stroke="#e2541f" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".7"/>
+    <ellipse cx="0" cy="26" rx="30" ry="18" fill="url(#mbelly)" opacity=".9"/>
+    <ellipse cx="-23" cy="2" rx="11" ry="13.5" class="ill-eye"/><ellipse cx="23" cy="2" rx="11" ry="13.5" class="ill-eye"/>
+      <ellipse cx="-23" cy="4" rx="5" ry="9" fill="#2b1f4a"/><ellipse cx="23" cy="4" rx="5" ry="9" fill="#2b1f4a"/>
+      <circle cx="-19" cy="-3" r="4" fill="#fff"/><circle cx="27" cy="-3" r="4" fill="#fff"/>
+      <circle cx="-26" cy="8" r="1.8" fill="#fff" opacity=".8"/><circle cx="20" cy="8" r="1.8" fill="#fff" opacity=".8"/>
+    <ellipse cx="-40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <ellipse cx="40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <path d="M-6 16 Q0 13 6 16 Q3 22 0 23 Q-3 22 -6 16 Z" fill="#ff6f91"/>
+    <path d="M0 23 Q-5 30 -11 27 M0 23 Q6 31 13 26" fill="none" stroke="#2b1f4a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-30 22 L-70 14 M-30 27 L-68 30 M30 22 L70 14 M30 27 L68 30" class="ill-whisker" stroke-width="1.8" stroke-linecap="round"/>
+  </g></g>
+</svg></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" v-ignore>
+  <div class="wrap">
+    <div class="statx reveal"><span class="tile"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-target" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><div><b data-count="1114112">1,114,112</b><span class="t">code points comparados com a versão nativa</span></div></div>
+    <div class="statx reveal" style="--i:1"><span class="tile teal"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-feather" aria-hidden="true" focusable="false"><path d="M19.5 4.5C13 5 8.5 9 8 16c7-.5 11-5 11.5-11.5Z"/><path d="M3 21L15 9"/></svg></span><div><b><span data-count="1.0">1.0</span> KB</b><span class="t">com gzip</span></div></div>
+    <div class="statx reveal" style="--i:2"><span class="tile violet"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-package" aria-hidden="true" focusable="false"><path d="M12 2l9 5v10l-9 5-9-5V7Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/><path d="M7.5 4.5l9 5"/></svg></span><div><b>0</b><span class="t">dependências</span></div></div>
+    <div class="statx reveal" style="--i:3"><span class="tile gold"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-flask" aria-hidden="true" focusable="false"><path d="M9 3h6"/><path d="M10 3v6.5L5 18.5A2 2 0 0 0 6.75 21.5h10.5A2 2 0 0 0 19 18.5L14 9.5V3"/><path d="M6.94 15h10.12"/></svg></span><div><b><span data-count="100">100</span>%</b><span class="t">de cobertura de linhas nos testes</span></div></div>
+  </div>
+</div>
+
+<section id="playground" class="sec deep" aria-labelledby="pg-title">
+  <div class="wrap">
+    <div class="head-center reveal">
+      <span class="eyebrow">Playground</span>
+      <h2 id="pg-title" class="h2">Experimente</h2>
+      <p class="lead">Digite qualquer coisa. O escapecat faz o escape, o RegExp.escape do próprio navegador roda ao lado quando existe, e o resultado vai direto para new RegExp para provar que ele casa com o seu texto literalmente.</p>
+    </div>
+    <div class="panel solid pg reveal" v-data="{ input: '(cats) && [dogs] cost $9.99', flags: 'u' }" v-cloak>
+      <div class="pg-grid">
+        <div class="pgcol">
+          <div>
+            <label class="flabel" for="pg-input"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-keyboard" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01"/><path d="M10 10h.01"/><path d="M14 10h.01"/><path d="M18 10h.01"/><path d="M7 15h10"/></svg>Sua string</label>
+            <div class="editor">
+              <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">input.txt</span></div>
+              <div class="win-body">
+                <div class="ln" aria-hidden="true"><div v-for="n in ec.lines(input)" :key="n">{ n }</div></div>
+                <textarea id="pg-input" v-model="input" spellcheck="false" autocomplete="off" autocapitalize="off" :rows="ec.lines(input).length" placeholder="Digite ou cole qualquer texto"></textarea>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="flabel" id="pg-presets"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-sparkles" aria-hidden="true" focusable="false"><path d="M10 5Q10.96 12.04 18 13Q10.96 13.96 10 21Q9.04 13.96 2 13Q9.04 12.04 10 5Z"/><path d="M19 2Q19.36 4.64 22 5Q19.36 5.36 19 8Q18.64 5.36 16 5Q18.64 4.64 19 2Z"/></svg>Exemplos</span>
+            <div class="chips" role="group" aria-labelledby="pg-presets">
+              <button type="button" class="pchip" v-for="p in ec.presets" :key="p.label" @click="input = p.value">{ p.label }</button>
+            </div>
+          </div>
+          <div>
+            <span class="flabel" id="pg-flags"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-regex" aria-hidden="true" focusable="false"><path d="M15 4v10"/><path d="M10.67 6.5l8.66 5"/><path d="M10.67 11.5l8.66-5"/><path d="M5 18a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm1 0h.01"/></svg>Flags</span>
+            <div class="seg" role="radiogroup" aria-labelledby="pg-flags" @keydown="ui.radioKey($event, flags, ec.flags, (v) => { flags = v })">
+              <button type="button" role="radio" v-for="f in ec.flags" :key="f.value" :aria-checked="flags === f.value ? 'true' : 'false'" :tabindex="flags === f.value ? '0' : '-1'" @click="flags = f.value">{ f.value === '' ? 'nenhuma' : f.value }</button>
+            </div>
+          </div>
+        </div>
+        <div class="pgcol">
+          <div>
+            <span class="flabel"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-code" aria-hidden="true" focusable="false"><path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/></svg>escapecat <span class="mono">escape(input)</span></span>
+            <div class="result" aria-live="polite"><span v-html="ec.render(input)"></span></div>
+          </div>
+          <div>
+            <span class="flabel"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-cpu" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3"/><path d="M15 2v3"/><path d="M9 19v3"/><path d="M15 19v3"/><path d="M2 9h3"/><path d="M2 15h3"/><path d="M19 9h3"/><path d="M19 15h3"/></svg>RegExp.escape nativo
+              <span v-if="ec.hasNative" :class="ec.same(input) ? 'badge-x ok' : 'badge-x bad'">{ ec.same(input) ? 'idênticos' : 'diferentes' }</span>
+            </span>
+            <div class="result" v-if="ec.hasNative"><span v-html="ec.renderNative(input)"></span></div>
+            <p class="muted" v-if="!ec.hasNative">Este navegador não tem RegExp.escape nativo, então o escapecat está fazendo todo o trabalho.</p>
+          </div>
+          <div>
+            <span class="flabel"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-shield-check" aria-hidden="true" focusable="false"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/><path d="M8.5 12l2.5 2.5 5-5"/></svg>Prova</span>
+            <div class="proof">
+              <div><span class="pc">{ ec.pattern(input, flags) }</span><span><span :class="ec.literal(input, flags) ? 'badge-x ok' : 'badge-x bad'">{ ec.literal(input, flags) ? 'casa exatamente com a entrada' : 'não casa' }</span></span></div>
+              <div><span class="pc">{ ec.classPattern(input, flags) }</span><span><span :class="ec.inClass(input, flags) ? 'badge-x ok' : 'badge-x bad'">{ ec.inClass(input, flags) ? 'funciona dentro de uma classe de caracteres' : 'falha dentro de uma classe de caracteres' }</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:2rem">
+        <span class="flabel"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-layers" aria-hidden="true" focusable="false"><path d="M12 2.5l9 5-9 5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></svg>Code point por code point</span>
+        <div class="tokens" v-if="input.length > 0">
+          <div v-for="t in ec.tokens(input)" :key="t.key" :class="'tok k-' + t.kind" :title="t.title"><span class="src">{ t.src }</span><span class="dst">{ t.out }</span></div>
+        </div>
+        <div class="empty" v-if="input.length === 0"><svg class="art sleepy" viewBox="0 0 240 140" role="img" aria-label="A cat asleep on a bracket">
+  <defs>
+    <linearGradient id="sfur" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#ffa572"/><stop offset=".55" stop-color="#ff7a45"/><stop offset="1" stop-color="#e2541f"/>
+    </linearGradient>
+    <radialGradient id="shead" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffb488"/><stop offset=".6" stop-color="#ff7d48"/><stop offset="1" stop-color="#e9592a"/>
+    </radialGradient>
+    <linearGradient id="sbelly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1e6"/><stop offset="1" stop-color="#ffd2b5"/>
+    </linearGradient>
+    <linearGradient id="sear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9fb4"/><stop offset="1" stop-color="#ffc9b0"/>
+    </linearGradient>
+    <linearGradient id="stail" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2541f"/><stop offset=".8" stop-color="#ff8a55"/><stop offset="1" stop-color="#ffc39e"/>
+    </linearGradient>
+    <linearGradient id="sbr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0d7f73"/>
+    </linearGradient>
+    <linearGradient id="sbrside" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0a4f4a"/>
+    </linearGradient>
+    <linearGradient id="stag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#f6b93b"/>
+    </linearGradient>
+    <radialGradient id="sglass" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".5" stop-color="#bff3ff" stop-opacity=".25"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".15"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120" cy="130" rx="100" ry="7" class="ill-shadow"/>
+  <rect x="30" y="98" width="180" height="24" rx="8" fill="url(#sbr)"/>
+  <path d="M36 102 H204" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 98 C56 54 120 40 160 56 C190 68 196 92 186 98 Z" fill="url(#sfur)"/>
+  <path d="M186 96 C206 92 214 76 200 70" fill="none" stroke="url(#stail)" stroke-width="12" stroke-linecap="round"/>
+  <g transform="translate(82 78) scale(.42)"><g>
+    <path d="M-58 -10 L-62 -72 Q-60 -78 -54 -74 L-18 -44 Z" fill="url(#shead)"/>
+    <path d="M58 -10 L62 -72 Q60 -78 54 -74 L18 -44 Z" fill="url(#shead)"/>
+    <path d="M-50 -22 L-53 -62 L-26 -42 Z" fill="url(#sear)"/>
+    <path d="M50 -22 L53 -62 L26 -42 Z" fill="url(#sear)"/>
+    <ellipse cx="0" cy="0" rx="64" ry="52" fill="url(#shead)"/>
+    <ellipse cx="-22" cy="-30" rx="24" ry="9" fill="#fff" opacity=".22" transform="rotate(-18 -22 -30)"/>
+    <path d="M-8 -48 q2 10 0 16 M0 -50 q2 11 0 18 M8 -48 q2 10 0 16" stroke="#e2541f" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".7"/>
+    <ellipse cx="0" cy="26" rx="30" ry="18" fill="url(#sbelly)" opacity=".9"/>
+    <path d="M-34 4 Q-23 12 -12 4" fill="none" stroke="#2b1f4a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M12 4 Q23 12 34 4" fill="none" stroke="#2b1f4a" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="-40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <ellipse cx="40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <path d="M-6 16 Q0 13 6 16 Q3 22 0 23 Q-3 22 -6 16 Z" fill="#ff6f91"/>
+    <path d="M0 23 Q-5 30 -11 27 M0 23 Q6 31 13 26" fill="none" stroke="#2b1f4a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-30 22 L-70 14 M-30 27 L-68 30 M30 22 L70 14 M30 27 L68 30" class="ill-whisker" stroke-width="1.8" stroke-linecap="round"/>
+  </g></g>
+  <text x="128" y="40" font-family="Bricolage Grotesque, ui-sans-serif, sans-serif" font-size="18" font-weight="800" class="ill-z">z</text>
+  <text x="146" y="24" font-family="Bricolage Grotesque, ui-sans-serif, sans-serif" font-size="13" font-weight="800" class="ill-z">z</text>
+</svg><span>Nada para escapar ainda. Digite algo acima.</span></div>
+        <div class="keyx">
+          <span><i style="background:#f59e0b"></i>letra ou dígito inicial</span>
+          <span><i style="background:#ff7a45"></i>caractere de sintaxe</span>
+          <span><i style="background:#14b8a6"></i>escape de controle / espaço em branco ou quebra de linha</span>
+          <span><i style="background:#7c5cff"></i>outro pontuador</span>
+          <span><i style="background:#ef4444"></i>surrogate isolado</span>
+          <span><i style="background:var(--line-2)"></i>mantido como está</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="sec" aria-labelledby="feat-title">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Recursos</span>
+      <h2 id="feat-title" class="h2">Superfície pequena, detalhes caprichados</h2>
+    </div>
+    <div class="bento">
+      <article class="panel solid b-a reveal" v-ignore>
+        <span class="tile lg"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-ruler" aria-hidden="true" focusable="false"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3"/><path d="M10 8v4.5"/><path d="M14 8v3"/><path d="M18 8v4.5"/></svg></span>
+        <h3>Fiel à especificação</h3>
+        <p>Segue a seção 22.2.5.1 do ECMAScript 2025 passo a passo, incluindo surrogates isolados e todos os espaços Unicode.</p>
+        <div class="rules" aria-hidden="true"><div class="rule"><b>1</b><span>\x31</span></div><div class="rule"><b>.</b><span>\.</span></div><div class="rule"><b>-</b><span>\x2d</span></div><div class="rule"><b>space</b><span>\x20</span></div><div class="rule"><b>tab</b><span>\t</span></div><div class="rule"><b>/</b><span>\/</span></div><div class="rule"><b>U+2028</b><span>\u2028</span></div><div class="rule"><b>U+D800</b><span>\ud800</span></div></div>
+      </article>
+      <article class="panel solid b-b reveal" style="--i:1" v-data="{}">
+        <span class="tile lg teal"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-zap" aria-hidden="true" focusable="false"><path d="M13.5 2L4 14h7l-1.5 8L20 10h-7Z"/></svg></span>
+        <h3>Nativo primeiro</h3>
+        <p>Usa o RegExp.escape da engine quando ele existe, depois de conferi-lo com a especificação usando uma string de teste.</p>
+        <div class="live">
+          <span class="flabel" style="margin:0">Caminho usado neste navegador</span>
+          <div :class="ec.hasNative ? 'lane on' : 'lane'"><span>RegExp.escape</span><span class="dot"></span></div>
+          <div :class="ec.hasNative ? 'lane' : 'lane on'"><span>escapecat</span><span class="dot"></span></div>
+        </div>
+      </article>
+      <article class="panel solid b-c reveal" v-ignore>
+        <span class="tile lg violet"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-shield-check" aria-hidden="true" focusable="false"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/><path d="M8.5 12l2.5 2.5 5-5"/></svg></span>
+        <h3>Seguro em qualquer contexto</h3>
+        <p>Funciona depois de <code>\0</code>, de backreferences e de <code>\c</code>, dentro de classes, com as flags u e v e dentro de literais de regex.</p>
+        <div class="ctx" aria-hidden="true"><code>(?:...)</code><code>[...]</code><code>&#92;1</code><code>/u</code><code>/v</code><code>/.../</code></div>
+      </article>
+      <article class="panel solid b-d reveal" style="--i:1" v-ignore>
+        <span class="tile lg sky"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-layers" aria-hidden="true" focusable="false"><path d="M12 2.5l9 5-9 5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></svg></span>
+        <h3>ESM, CommonJS, tipos</h3>
+        <p>Use import ou require. Declarações TypeScript escritas à mão, Node 18 ou mais recente, Bun, Deno e navegadores.</p>
+        <div class="files" aria-hidden="true"><span><i></i>index.js</span><span><i></i>index.cjs</span><span><i></i>index.d.ts</span></div>
+      </article>
+      <article class="panel solid b-e reveal" style="--i:2" v-ignore>
+        <span class="tile lg pink"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-puzzle" aria-hidden="true" focusable="false"><path d="M3 8a2 2 0 0 1 2-2h3.5a2.5 2.5 0 1 1 4 0H16a1 1 0 0 1 1 1v3.5a2.5 2.5 0 1 1 0 4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>
+        <h3>install() opcional</h3>
+        <p>Quer o global? <code>install()</code> adiciona RegExp.escape só quando ele não existe, com o mesmo formato da função nativa.</p>
+        <div class="files" aria-hidden="true"><span>install()</span><span>RegExp.escape</span></div>
+      </article>
+      <article class="panel b-f reveal" v-ignore>
+        <div><svg class="art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="bfur" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#ffa572"/><stop offset=".55" stop-color="#ff7a45"/><stop offset="1" stop-color="#e2541f"/>
+    </linearGradient>
+    <radialGradient id="bhead" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffb488"/><stop offset=".6" stop-color="#ff7d48"/><stop offset="1" stop-color="#e9592a"/>
+    </radialGradient>
+    <linearGradient id="bbelly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1e6"/><stop offset="1" stop-color="#ffd2b5"/>
+    </linearGradient>
+    <linearGradient id="bear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9fb4"/><stop offset="1" stop-color="#ffc9b0"/>
+    </linearGradient>
+    <linearGradient id="btail" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2541f"/><stop offset=".8" stop-color="#ff8a55"/><stop offset="1" stop-color="#ffc39e"/>
+    </linearGradient>
+    <linearGradient id="bbr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0d7f73"/>
+    </linearGradient>
+    <linearGradient id="bbrside" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0a4f4a"/>
+    </linearGradient>
+    <linearGradient id="btag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#f6b93b"/>
+    </linearGradient>
+    <radialGradient id="bglass" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".5" stop-color="#bff3ff" stop-opacity=".25"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".15"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="80" cy="112" rx="56" ry="6" class="ill-shadow"/>
+  <path d="M30 44 L80 26 L130 44 L80 62 Z" fill="#ffd9a8"/>
+  <path d="M30 44 V92 L80 110 V62 Z" fill="#f3b36b"/>
+  <path d="M130 44 V92 L80 110 V62 Z" fill="#e39a4e"/>
+  <path d="M55 35 L105 53 V66" stroke="#fff" stroke-opacity=".5" stroke-width="6" fill="none"/>
+  <g fill="#c06a28" opacity=".75" transform="translate(52 80) skewY(20)"><circle cx="0" cy="0" r="6"/><circle cx="-7" cy="-9" r="3"/><circle cx="0" cy="-12" r="3"/><circle cx="7" cy="-9" r="3"/></g>
+  <g transform="translate(118 30) rotate(12)"><rect x="-22" y="-12" width="44" height="24" rx="7" fill="url(#bbr)"/><text x="0" y="5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#fff">1 KB</text></g>
+</svg></div>
+        <div>
+          <h3 style="margin-top:0">Minúsculo</h3>
+          <p>Cerca de 1 KB com gzip. Zero dependências. Exports nomeados que permitem tree shaking.</p>
+        </div>
+        <div class="big grad">1.0 KB</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt dots-bg" aria-labelledby="why-title" v-ignore>
+  <div class="wrap why-grid">
+    <div class="why-art reveal"><svg class="art" viewBox="0 0 360 260" role="img" aria-label="The cat inspects a pattern through a magnifier and finds an unescaped dot">
+  <defs>
+    <linearGradient id="ifur" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#ffa572"/><stop offset=".55" stop-color="#ff7a45"/><stop offset="1" stop-color="#e2541f"/>
+    </linearGradient>
+    <radialGradient id="ihead" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffb488"/><stop offset=".6" stop-color="#ff7d48"/><stop offset="1" stop-color="#e9592a"/>
+    </radialGradient>
+    <linearGradient id="ibelly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1e6"/><stop offset="1" stop-color="#ffd2b5"/>
+    </linearGradient>
+    <linearGradient id="iear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9fb4"/><stop offset="1" stop-color="#ffc9b0"/>
+    </linearGradient>
+    <linearGradient id="itail" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2541f"/><stop offset=".8" stop-color="#ff8a55"/><stop offset="1" stop-color="#ffc39e"/>
+    </linearGradient>
+    <linearGradient id="ibr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0d7f73"/>
+    </linearGradient>
+    <linearGradient id="ibrside" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0a4f4a"/>
+    </linearGradient>
+    <linearGradient id="itag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#f6b93b"/>
+    </linearGradient>
+    <radialGradient id="iglass" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".5" stop-color="#bff3ff" stop-opacity=".25"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".15"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="180" cy="246" rx="150" ry="10" class="ill-shadow"/>
+  <rect x="20" y="150" width="320" height="64" rx="18" class="ill-card"/>
+  <text x="44" y="192" font-family="JetBrains Mono, ui-monospace, monospace" font-size="26" class="ill-text">new RegExp('1</text>
+  <text x="232" y="192" font-family="JetBrains Mono, ui-monospace, monospace" font-size="26" fill="#ff5a5a" font-weight="700">.</text>
+  <text x="248" y="192" font-family="JetBrains Mono, ui-monospace, monospace" font-size="26" class="ill-text">5')</text>
+  <path d="M226 206 q10 8 20 0" stroke="#ff5a5a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g transform="translate(110 92) scale(.82)"><g>
+    <path d="M-58 -10 L-62 -72 Q-60 -78 -54 -74 L-18 -44 Z" fill="url(#ihead)"/>
+    <path d="M58 -10 L62 -72 Q60 -78 54 -74 L18 -44 Z" fill="url(#ihead)"/>
+    <path d="M-50 -22 L-53 -62 L-26 -42 Z" fill="url(#iear)"/>
+    <path d="M50 -22 L53 -62 L26 -42 Z" fill="url(#iear)"/>
+    <ellipse cx="0" cy="0" rx="64" ry="52" fill="url(#ihead)"/>
+    <ellipse cx="-22" cy="-30" rx="24" ry="9" fill="#fff" opacity=".22" transform="rotate(-18 -22 -30)"/>
+    <path d="M-8 -48 q2 10 0 16 M0 -50 q2 11 0 18 M8 -48 q2 10 0 16" stroke="#e2541f" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".7"/>
+    <ellipse cx="0" cy="26" rx="30" ry="18" fill="url(#ibelly)" opacity=".9"/>
+    <ellipse cx="-23" cy="2" rx="11" ry="13.5" class="ill-eye"/><ellipse cx="-23" cy="4" rx="5" ry="9" fill="#2b1f4a"/>
+      <circle cx="-19" cy="-3" r="4" fill="#fff"/><circle cx="-26" cy="8" r="1.8" fill="#fff" opacity=".8"/>
+      <path d="M12 4 Q23 -5 34 4" fill="none" stroke="#2b1f4a" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="-40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <ellipse cx="40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <path d="M-6 16 Q0 13 6 16 Q3 22 0 23 Q-3 22 -6 16 Z" fill="#ff6f91"/>
+    <path d="M0 23 Q-5 30 -11 27 M0 23 Q6 31 13 26" fill="none" stroke="#2b1f4a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-30 22 L-70 14 M-30 27 L-68 30 M30 22 L70 14 M30 27 L68 30" class="ill-whisker" stroke-width="1.8" stroke-linecap="round"/>
+  </g></g>
+  <g transform="translate(236 150)">
+    <path d="M-34 -36 L-80 -86" stroke="#7a4a2a" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="40" fill="url(#iglass)" stroke="#f6b93b" stroke-width="7"/>
+    <path d="M-22 -16 a26 26 0 0 1 20 -14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <ellipse cx="150" cy="70" rx="14" ry="10" fill="#ffc4a0" transform="rotate(-30 150 70)"/>
+  <g class="spark"><path d="M318 40 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z" fill="#ffd27a"/></g>
+  <g class="spark s2"><path d="M40 60 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 Z" fill="#5eead4"/></g>
+</svg></div>
+    <div>
+      <span class="eyebrow reveal">O problema</span>
+      <h2 id="why-title" class="h2 reveal">Por que ele existe</h2>
+      <div class="points">
+        <div class="point reveal"><span class="tile"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-sparkles" aria-hidden="true" focusable="false"><path d="M10 5Q10.96 12.04 18 13Q10.96 13.96 10 21Q9.04 13.96 2 13Q9.04 12.04 10 5Z"/><path d="M19 2Q19.36 4.64 22 5Q19.36 5.36 19 8Q18.64 5.36 16 5Q18.64 4.64 19 2Z"/></svg></span><div><h3>O padrão finalmente tem isso</h3><p>O ES2025 adicionou <code>RegExp.escape</code>. O Node 24 e os navegadores atuais já trazem o método, mas versões mais antigas do Node e navegadores antigos não. O escapecat oferece exatamente a mesma função hoje e sai de cena quando a engine tem uma implementação correta.</p></div></div>
+        <div class="point reveal" style="--i:1"><span class="tile violet"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-bug" aria-hidden="true" focusable="false"><rect x="8" y="8" width="8" height="13" rx="4"/><path d="M9 8.5V8a3 3 0 0 1 6 0v.5"/><path d="M8 12l-4-2"/><path d="M8 15.5H4"/><path d="M8 19l-4 2"/><path d="M16 12l4-2"/><path d="M16 15.5h4"/><path d="M16 19l4 2"/></svg></span><div><h3>Funções de escape feitas à mão erram nos detalhes</h3><p>A maioria das funções de escape só trata os caracteres óbvios. Elas esquecem que <code>\0</code> seguido de um dígito é um escape octal, que <code>/</code> encerra um literal de regex ou que <code>&amp;&amp;</code> é reservado dentro de uma classe no modo <code>v</code>. O algoritmo da especificação foi pensado justamente em torno dessas armadilhas.</p></div></div>
+        <div class="point reveal" style="--i:2"><span class="tile teal"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-circle-check" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7.5 12l3 3 6-6"/></svg></span><div><h3>Mesma saída da versão nativa, comprovada</h3><p>A suíte de testes compara o escapecat com a função nativa em todos os 1,114,112 code points em três posições, em todos os caracteres de pontuação do BMP e em 200,000 strings aleatórias com seed. Zero diferenças.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="docs" class="sec" aria-labelledby="docs-title">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Documentação</span>
+      <h2 id="docs-title" class="h2">Como usar</h2>
+    </div>
+    <div class="howto reveal" v-ignore>
+      <h3>Como escapar uma string para uma RegExp</h3>
+      <ol class="steps">
+        <li><span class="num">1</span><div><p>Instale o pacote pelo npm.</p><code>npm i escapecat</code></div></li>
+        <li><span class="num">2</span><div><p>Importe escape do escapecat (ESM ou CommonJS).</p><code>import { escape } from 'escapecat';</code></div></li>
+        <li><span class="num">3</span><div><p>Passe escape(texto) para new RegExp(). O padrão passa a casar com o texto literalmente, com qualquer flag.</p><code>new RegExp(escape(text), 'u')</code></div></li>
+      </ol>
+    </div>
+    <div class="docs-grid">
+      <div class="win reveal" v-data="{ tab: 0 }">
+        <div class="win-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="codetabs" role="tablist" aria-label="Como usar" @keydown="ui.tabKey($event, tab, 4, (v) => { tab = v })">
+            <button type="button" role="tab" id="tab-0" aria-controls="panel-0" :aria-selected="tab === 0 ? 'true' : 'false'" :tabindex="tab === 0 ? '0' : '-1'" @click="tab = 0">Básico</button>
+        <button type="button" role="tab" id="tab-1" aria-controls="panel-1" :aria-selected="tab === 1 ? 'true' : 'false'" :tabindex="tab === 1 ? '0' : '-1'" @click="tab = 1">Busca</button>
+        <button type="button" role="tab" id="tab-2" aria-controls="panel-2" :aria-selected="tab === 2 ? 'true' : 'false'" :tabindex="tab === 2 ? '0' : '-1'" @click="tab = 2">install()</button>
+        <button type="button" role="tab" id="tab-3" aria-controls="panel-3" :aria-selected="tab === 3 ? 'true' : 'false'" :tabindex="tab === 3 ? '0' : '-1'" @click="tab = 3">CommonJS</button>
+          </div>
+        </div>
+        <div role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0" v-show="tab === 0"><div class="win-body"><div class="ln" aria-hidden="true">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8</div><pre class="code" v-pre><span class="t-k">import</span> <span class="t-p">{</span> escape <span class="t-p">}</span> <span class="t-k">from</span> <span class="t-s">'escapecat'</span><span class="t-p">;</span>
+
+<span class="t-f">escape</span><span class="t-p">(</span><span class="t-s">'1.5$'</span><span class="t-p">);</span>             <span class="t-c">// '\\x31\\.5\\$'</span>
+<span class="t-f">escape</span><span class="t-p">(</span><span class="t-s">'(cats) &amp;&amp; [dogs]'</span><span class="t-p">);</span> <span class="t-c">// '\\(cats\\)\\x20\\x26\\x26\\x20\\[dogs\\]'</span>
+
+<span class="t-k">const</span> price <span class="t-p">=</span> <span class="t-k">new</span> <span class="t-f">RegExp</span><span class="t-p">(</span><span class="t-s">`^${escape('$9.99')}$`</span><span class="t-p">);</span>
+price<span class="t-p">.</span><span class="t-f">test</span><span class="t-p">(</span><span class="t-s">'$9.99'</span><span class="t-p">);</span> <span class="t-c">// true</span>
+price<span class="t-p">.</span><span class="t-f">test</span><span class="t-p">(</span><span class="t-s">'$9x99'</span><span class="t-p">);</span> <span class="t-c">// false</span></pre></div></div>
+      <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0" v-show="tab === 1" style="display:none"><div class="win-body"><div class="ln" aria-hidden="true">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10</div><pre class="code" v-pre><span class="t-k">import</span> <span class="t-p">{</span> escape <span class="t-p">}</span> <span class="t-k">from</span> <span class="t-s">'escapecat'</span><span class="t-p">;</span>
+
+<span class="t-c">// Destaca o que o usuário digitou, seja o que for</span>
+<span class="t-k">function</span> <span class="t-f">highlight</span><span class="t-p">(</span>text<span class="t-p">,</span> query<span class="t-p">)</span> <span class="t-p">{</span>
+  <span class="t-k">const</span> re <span class="t-p">=</span> <span class="t-k">new</span> <span class="t-f">RegExp</span><span class="t-p">(</span><span class="t-f">escape</span><span class="t-p">(</span>query<span class="t-p">),</span> <span class="t-s">'giu'</span><span class="t-p">);</span>
+  <span class="t-k">return</span> text<span class="t-p">.</span><span class="t-f">replace</span><span class="t-p">(</span>re<span class="t-p">,</span> <span class="t-p">(</span>m<span class="t-p">)</span> <span class="t-p">=&gt;</span> <span class="t-s">`&lt;mark&gt;${m}&lt;/mark&gt;`</span><span class="t-p">);</span>
+<span class="t-p">}</span>
+
+<span class="t-f">highlight</span><span class="t-p">(</span><span class="t-s">'Is C++ faster than C?'</span><span class="t-p">,</span> <span class="t-s">'c++'</span><span class="t-p">);</span>
+<span class="t-c">// 'Is &lt;mark&gt;C++&lt;/mark&gt; faster than C?'</span></pre></div></div>
+      <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" v-show="tab === 2" style="display:none"><div class="win-body"><div class="ln" aria-hidden="true">1<br>2<br>3<br>4</div><pre class="code" v-pre><span class="t-k">import</span> <span class="t-p">{</span> install <span class="t-p">}</span> <span class="t-k">from</span> <span class="t-s">'escapecat'</span><span class="t-p">;</span>
+
+<span class="t-f">install</span><span class="t-p">();</span> <span class="t-c">// true onde RegExp.escape não existia, false no Node 24</span>
+RegExp<span class="t-p">.</span><span class="t-f">escape</span><span class="t-p">(</span><span class="t-s">'a.b'</span><span class="t-p">);</span> <span class="t-c">// '\\x61\\.b'</span></pre></div></div>
+      <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" v-show="tab === 3" style="display:none"><div class="win-body"><div class="ln" aria-hidden="true">1<br>2<br>3<br>4<br>5<br>6</div><pre class="code" v-pre><span class="t-k">const</span> <span class="t-p">{</span> escape <span class="t-p">}</span> <span class="t-p">=</span> <span class="t-k">require</span><span class="t-p">(</span><span class="t-s">'escapecat'</span><span class="t-p">);</span>
+
+<span class="t-k">const</span> words <span class="t-p">=</span> <span class="t-p">[</span><span class="t-s">'c++'</span><span class="t-p">,</span> <span class="t-s">'node.js'</span><span class="t-p">,</span> <span class="t-s">'a|b'</span><span class="t-p">];</span>
+<span class="t-k">const</span> any <span class="t-p">=</span> <span class="t-k">new</span> <span class="t-f">RegExp</span><span class="t-p">(</span>words<span class="t-p">.</span><span class="t-f">map</span><span class="t-p">(</span>escape<span class="t-p">).</span><span class="t-f">join</span><span class="t-p">(</span><span class="t-s">'|'</span><span class="t-p">),</span> <span class="t-s">'u'</span><span class="t-p">);</span>
+any<span class="t-p">.</span><span class="t-f">test</span><span class="t-p">(</span><span class="t-s">'I like node.js'</span><span class="t-p">);</span> <span class="t-c">// true</span>
+any<span class="t-p">.</span><span class="t-f">test</span><span class="t-p">(</span><span class="t-s">'nodexjs'</span><span class="t-p">);</span>        <span class="t-c">// false</span></pre></div></div>
+      </div>
+      <div class="panel solid api reveal" style="--i:1" v-ignore>
+        <div class="card-h"><span class="tile violet"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-book-open" aria-hidden="true" focusable="false"><path d="M12 7c-2-2-5-3-9-3v14c4 0 7 1 9 3 2-2 5-3 9-3V4c-4 0-7 1-9 3Z"/><path d="M12 7v14"/><path d="M6.25 9.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 9.5c-.9 0-1.7 .1-2.5 .4"/><path d="M6.25 13.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 13.5c-.9 0-1.7 .1-2.5 .4"/></svg></span><h3>API</h3></div>
+        <dl>
+          <dt>escape(string: string): string</dt>
+          <dd>Retorna um texto de padrão que casa literalmente com <code>string</code>. Lança um <code>TypeError</code> quando o argumento não é uma string primitiva (sem coerção).</dd>
+          <dt>install(): boolean</dt>
+          <dd>Adiciona <code>RegExp.escape</code> quando a engine não o tem e retorna <code>true</code>. Caso contrário, retorna <code>false</code> e não altera nada.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bench" class="sec alt" aria-labelledby="bench-title" v-ignore>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Benchmarks</span>
+      <h2 id="bench-title" class="h2">Benchmarks</h2>
+      <p class="lead">Operações por segundo, quanto maior melhor. Mediana de 7 execuções.</p>
+    </div>
+    <div class="bench-grid">
+      <div class="panel solid reveal" style="padding:1.8rem">
+        <svg class="chart" viewBox="0 0 760 724" role="img" aria-label="Benchmarks"><text class="grp" x="0" y="18">Texto simples curto (12 caracteres)</text><text class="lbl" x="0" y="41">escapecat (caminho nativo)</text><rect class="bar" x="210" y="30" width="104" height="14" rx="5" fill="#ff7a45"><title>escapecat (caminho nativo): 12,128,180 ops/s</title></rect><text class="val" x="322" y="41">12.1M</text><text class="lbl" x="0" y="61">RegExp.escape (nativo)</text><rect class="bar" x="210" y="50" width="105" height="14" rx="5" fill="#14b8a6"><title>RegExp.escape (nativo): 12,232,740 ops/s</title></rect><text class="val" x="323" y="61">12.2M</text><text class="lbl" x="0" y="81">escapecat (portável)</text><rect class="bar" x="210" y="70" width="207" height="14" rx="5" fill="#ffb36b"><title>escapecat (portável): 24,121,011 ops/s</title></rect><text class="val" x="425" y="81">24.1M</text><text class="lbl" x="0" y="101">escape-string-regexp</text><rect class="bar" x="210" y="90" width="70" height="14" rx="5" fill="#8b85b8"><title>escape-string-regexp: 8,209,631 ops/s</title></rect><text class="val" x="288" y="101">8.2M</text><text class="lbl" x="0" y="121">lodash.escaperegexp</text><rect class="bar" x="210" y="110" width="476" height="14" rx="5" fill="#b3aed3"><title>lodash.escaperegexp: 55,520,779 ops/s</title></rect><text class="val" x="694" y="121">55.5M</text><text class="grp" x="0" y="162">Texto curto com sintaxe (16 caracteres)</text><text class="lbl" x="0" y="185">escapecat (caminho nativo)</text><rect class="bar" x="210" y="174" width="429" height="14" rx="5" fill="#ff7a45"><title>escapecat (caminho nativo): 9,138,748 ops/s</title></rect><text class="val" x="647" y="185">9.1M</text><text class="lbl" x="0" y="205">RegExp.escape (nativo)</text><rect class="bar" x="210" y="194" width="437" height="14" rx="5" fill="#14b8a6"><title>RegExp.escape (nativo): 9,306,167 ops/s</title></rect><text class="val" x="655" y="205">9.3M</text><text class="lbl" x="0" y="225">escapecat (portável)</text><rect class="bar" x="210" y="214" width="476" height="14" rx="5" fill="#ffb36b"><title>escapecat (portável): 10,146,752 ops/s</title></rect><text class="val" x="694" y="225">10.1M</text><text class="lbl" x="0" y="245">escape-string-regexp</text><rect class="bar" x="210" y="234" width="153" height="14" rx="5" fill="#8b85b8"><title>escape-string-regexp: 3,252,972 ops/s</title></rect><text class="val" x="371" y="245">3.3M</text><text class="lbl" x="0" y="265">lodash.escaperegexp</text><rect class="bar" x="210" y="254" width="168" height="14" rx="5" fill="#b3aed3"><title>lodash.escaperegexp: 3,579,696 ops/s</title></rect><text class="val" x="386" y="265">3.6M</text><text class="grp" x="0" y="306">URL (60 caracteres)</text><text class="lbl" x="0" y="329">escapecat (caminho nativo)</text><rect class="bar" x="210" y="318" width="409" height="14" rx="5" fill="#ff7a45"><title>escapecat (caminho nativo): 3,666,178 ops/s</title></rect><text class="val" x="627" y="329">3.7M</text><text class="lbl" x="0" y="349">RegExp.escape (nativo)</text><rect class="bar" x="210" y="338" width="403" height="14" rx="5" fill="#14b8a6"><title>RegExp.escape (nativo): 3,611,068 ops/s</title></rect><text class="val" x="621" y="349">3.6M</text><text class="lbl" x="0" y="369">escapecat (portável)</text><rect class="bar" x="210" y="358" width="406" height="14" rx="5" fill="#ffb36b"><title>escapecat (portável): 3,631,608 ops/s</title></rect><text class="val" x="624" y="369">3.6M</text><text class="lbl" x="0" y="389">escape-string-regexp</text><rect class="bar" x="210" y="378" width="337" height="14" rx="5" fill="#8b85b8"><title>escape-string-regexp: 3,022,126 ops/s</title></rect><text class="val" x="555" y="389">3.0M</text><text class="lbl" x="0" y="409">lodash.escaperegexp</text><rect class="bar" x="210" y="398" width="476" height="14" rx="5" fill="#b3aed3"><title>lodash.escaperegexp: 4,262,644 ops/s</title></rect><text class="val" x="694" y="409">4.3M</text><text class="grp" x="0" y="450">Prosa (10 KB)</text><text class="lbl" x="0" y="473">escapecat (caminho nativo)</text><rect class="bar" x="210" y="462" width="183" height="14" rx="5" fill="#ff7a45"><title>escapecat (caminho nativo): 23,777 ops/s</title></rect><text class="val" x="401" y="473">24k</text><text class="lbl" x="0" y="493">RegExp.escape (nativo)</text><rect class="bar" x="210" y="482" width="173" height="14" rx="5" fill="#14b8a6"><title>RegExp.escape (nativo): 22,485 ops/s</title></rect><text class="val" x="391" y="493">22k</text><text class="lbl" x="0" y="513">escapecat (portável)</text><rect class="bar" x="210" y="502" width="157" height="14" rx="5" fill="#ffb36b"><title>escapecat (portável): 20,367 ops/s</title></rect><text class="val" x="375" y="513">20k</text><text class="lbl" x="0" y="533">escape-string-regexp</text><rect class="bar" x="210" y="522" width="368" height="14" rx="5" fill="#8b85b8"><title>escape-string-regexp: 47,801 ops/s</title></rect><text class="val" x="586" y="533">48k</text><text class="lbl" x="0" y="553">lodash.escaperegexp</text><rect class="bar" x="210" y="542" width="476" height="14" rx="5" fill="#b3aed3"><title>lodash.escaperegexp: 61,814 ops/s</title></rect><text class="val" x="694" y="553">62k</text><text class="grp" x="0" y="594">Texto de identificador simples (10 KB)</text><text class="lbl" x="0" y="617">escapecat (caminho nativo)</text><rect class="bar" x="210" y="606" width="16" height="14" rx="5" fill="#ff7a45"><title>escapecat (caminho nativo): 92,622 ops/s</title></rect><text class="val" x="234" y="617">93k</text><text class="lbl" x="0" y="637">RegExp.escape (nativo)</text><rect class="bar" x="210" y="626" width="15" height="14" rx="5" fill="#14b8a6"><title>RegExp.escape (nativo): 86,673 ops/s</title></rect><text class="val" x="233" y="637">87k</text><text class="lbl" x="0" y="657">escapecat (portável)</text><rect class="bar" x="210" y="646" width="8" height="14" rx="5" fill="#ffb36b"><title>escapecat (portável): 49,265 ops/s</title></rect><text class="val" x="226" y="657">49k</text><text class="lbl" x="0" y="677">escape-string-regexp</text><rect class="bar" x="210" y="666" width="232" height="14" rx="5" fill="#8b85b8"><title>escape-string-regexp: 1,347,580 ops/s</title></rect><text class="val" x="450" y="677">1.3M</text><text class="lbl" x="0" y="697">lodash.escaperegexp</text><rect class="bar" x="210" y="686" width="476" height="14" rx="5" fill="#b3aed3"><title>lodash.escaperegexp: 2,762,693 ops/s</title></rect><text class="val" x="694" y="697">2.8M</text></svg>
+        <p class="muted" style="margin-top:1rem;font-size:.92rem">O lodash.escaperegexp vence em texto simples porque retorna cedo quando não há nada para escapar, e em textos longos as bibliotecas baseadas em regex são mais rápidas, em parte porque escapam bem menos caracteres. Em strings curtas com caracteres de sintaxe, o escapecat fica na frente.</p>
+        <p style="margin-top:.6rem;font-size:.8rem;color:var(--ink-3)">Medido em Node v24.16.0, AMD Ryzen 7 7800X3D 8-Core Processor, win32 x64, 2026-12-04. escape-string-regexp 5.0.0, lodash.escaperegexp 4.1.2.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;align-content:start;min-width:0">
+        <div class="panel solid reveal" style="padding:1.8rem;--i:1">
+          <div class="card-h"><span class="tile gold"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-feather" aria-hidden="true" focusable="false"><path d="M19.5 4.5C13 5 8.5 9 8 16c7-.5 11-5 11.5-11.5Z"/><path d="M3 21L15 9"/></svg></span><h3>Tamanho</h3></div>
+          <p class="muted" style="margin-top:.8rem">A entrada ESM sem comentários e sem indentação:</p>
+          <div class="size-nums">
+            <div><span>código-fonte</span><b>2.33 KB</b></div>
+            <div><span>gzip</span><b class="grad">1.0 KB</b></div>
+            <div><span>brotli</span><b>0.91 KB</b></div>
+          </div>
+        </div>
+        <div class="panel solid reveal" style="padding:1.8rem;--i:2">
+          <div class="card-h"><span class="tile teal"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-monitor" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></span><h3>Compatibilidade</h3></div>
+          <div class="scroll-x" style="margin-top:1rem">
+            <table class="tbl">
+              <thead><tr><th scope="col">Runtime</th><th scope="col">Caminho usado</th></tr></thead>
+              <tbody>
+                <tr><td><span class="mk y"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span>Node 24+</td><td>RegExp.escape nativo</td></tr>
+                <tr><td><span class="mk y"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span>Node 18, 20, 22</td><td>implementação portável</td></tr>
+                <tr><td><span class="mk y"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span>Bun 1.3</td><td>portável (a versão nativa dele escapa alguns code points acima de U+FFFF)</td></tr>
+                <tr><td><span class="mk y"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span>Deno 2</td><td>nativo quando existe, portável caso contrário</td></tr>
+                <tr><td><span class="mk y"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span>Navegadores modernos</td><td>nativo quando existe, portável caso contrário</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="cmp-title" v-ignore>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Comparação</span>
+      <h2 id="cmp-title" class="h2">Comparado com outras funções de escape</h2>
+      <p class="lead">Saída real do escape-string-regexp 5.0.0 e do lodash.escaperegexp 4.1.2. Eles servem bem para o caso simples, mas não são RegExp.escape.</p>
+    </div>
+    <div class="panel solid reveal scroll-x" style="margin-top:3rem;padding:1rem 1.2rem">
+      <table class="tbl cmp">
+        <thead><tr><th scope="col">Entrada</th><th scope="col" class="hl">escapecat</th><th scope="col">escape-string-regexp</th><th scope="col">lodash.escaperegexp</th></tr></thead>
+        <tbody><tr><td class="m">"1.5"</td><td class="m hl"><span class="mk y"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span>"\\x31\\.5"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>"1\\.5"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>"1\\.5"</td></tr><tr><td class="m">"a-z"</td><td class="m hl"><span class="mk y"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span>"\\x61\\x2dz"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>"a\\x2dz"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>"a-z"</td></tr><tr><td class="m">"/"</td><td class="m hl"><span class="mk y"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span>"\\/"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>"/"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>"/"</td></tr><tr><td class="m">"&amp;&amp;"</td><td class="m hl"><span class="mk y"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span>"\\x26\\x26"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>"&amp;&amp;"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>"&amp;&amp;"</td></tr><tr><td class="m">" "</td><td class="m hl"><span class="mk y"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span>"\\x20"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>" "</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>" "</td></tr><tr><td class="m">"\n"</td><td class="m hl"><span class="mk y"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span>"\\n"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>"\n"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>"\n"</td></tr><tr><td class="m">"\u2028"</td><td class="m hl"><span class="mk y"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span>"\\u2028"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>"\u2028"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>"\u2028"</td></tr><tr><td class="m">"\ud800"</td><td class="m hl"><span class="mk y"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span>"\\ud800"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>"\ud800"</td><td class="m"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>"\ud800"</td></tr></tbody>
+      </table>
+    </div>
+    <p class="reveal" style="margin-top:.9rem;font-size:.86rem;color:var(--ink-3)"><span class="mk y"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span>mesma saída que RegExp.escape <span class="mk n" style="margin-left:1rem"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span>difere de RegExp.escape</p>
+    <div class="panel reveal" style="margin-top:1.6rem;padding:1.8rem">
+      <div class="card-h"><span class="tile pink"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-bug" aria-hidden="true" focusable="false"><rect x="8" y="8" width="8" height="13" rx="4"/><path d="M9 8.5V8a3 3 0 0 1 6 0v.5"/><path d="M8 12l-4-2"/><path d="M8 15.5H4"/><path d="M8 19l-4 2"/><path d="M16 12l4-2"/><path d="M16 15.5h4"/><path d="M16 19l4 2"/></svg></span><h3>O que dá errado</h3></div>
+      <ul style="margin:1.1rem 0 0;padding:0;display:grid;gap:.8rem;list-style:none" class="muted">
+        <li style="display:flex;gap:.6rem"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span><span><code>new RegExp('\\0' + e('1'))</code> vira um escape octal e deixa de casar com NUL seguido de 1.</span></li>
+        <li style="display:flex;gap:.6rem"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span><span><code>new RegExp('[' + e('a-z') + ']')</code> com o lodash monta o intervalo de a até z, então casa com b.</span></li>
+        <li style="display:flex;gap:.6rem"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span><span><code>new RegExp('[' + e('&amp;&amp;') + ']', 'v')</code> lança um SyntaxError com os dois.</span></li>
+        <li style="display:flex;gap:.6rem"><span class="mk n"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-x" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span><span>Uma barra ou uma quebra de linha na entrada quebra um literal de regex gerado.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="sec alt" aria-labelledby="faq-title" v-ignore>
+  <div class="wrap" style="max-width:860px">
+    <div class="head-center reveal">
+      <span class="eyebrow">Perguntas</span>
+      <h2 id="faq-title" class="h2">Perguntas</h2>
+    </div>
+    <div class="faq-list reveal" style="margin-top:2.6rem">
+      <details><summary>Por que não usar simplesmente RegExp.escape?<span class="tile sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-chevron-down" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></span></summary><p>Use, se todas as engines que você suporta tiverem o método. O escapecat é para o resto: Node 18 a 22, navegadores antigos e runtimes cuja versão nativa não segue a especificação. Em engines com uma função nativa correta, o escapecat simplesmente a chama.</p></details>
+      <details><summary>Por que a primeira letra vira \x61?<span class="tile sm teal"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-chevron-down" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></span></summary><p>Para que o resultado possa vir depois de qualquer coisa. Depois de <code>\c</code>, <code>\0</code> ou de uma backreference como <code>\1</code>, uma letra ou um dígito sem escape mudaria o significado do escape anterior. A especificação escapa o primeiro caractere por esse motivo.</p></details>
+      <details><summary>É um polyfill?<span class="tile sm violet"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-chevron-down" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></span></summary><p>É um ponyfill: importá-lo não altera nada global. Chame <code>install()</code> se quiser que RegExp.escape seja definido.</p></details>
+      <details><summary>Preciso de uma função separada para classes de caracteres?<span class="tile sm gold"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-chevron-down" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></span></summary><p>Não. A saída de RegExp.escape já é válida dentro de <code>[...]</code>, com ou sem as flags u e v, então o escapecat não inclui nenhuma função auxiliar extra.</p></details>
+      <details><summary>As mensagens de erro são as mesmas da versão nativa?<span class="tile sm pink"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-chevron-down" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></span></summary><p>O tipo de erro é o mesmo (TypeError). No caminho nativo você recebe a mensagem da engine; no caminho portável, uma mensagem no formato <code>RegExp.escape: argument must be a string, got number</code>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="band reveal">
+      <div>
+        <h2 id="cta-title" class="h2" style="margin-top:0">Pronto para escapar?</h2>
+        <p class="lead" style="color:rgb(255 255 255 / .82)">Uma instalação, uma função, a saída exata do padrão. Seus padrões casam com o que você quis dizer, nada além.</p>
+        <div v-data="{ copied: false }"><div class="install"><span><span class="p" aria-hidden="true">$ </span>npm i escapecat</span>
+          <button type="button" :class="copied ? 'copy done' : 'copy'" aria-label="Copiar o comando de instalação" @click="ec.copy('npm i escapecat').then(() => { copied = true; setTimeout(() => { copied = false }, 1600) })"><span v-show="!copied"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-copy" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></span><span v-show="copied" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-check" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span><span>{ copied ? 'Copiado' : 'Copiar' }</span></button>
+          <span class="vh" aria-live="polite">{ copied ? 'Copiado' : '' }</span></div></div>
+        <div class="ctas">
+          <a class="btn-x primary" href="https://github.com/kwy404/escapecat"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-brand-github" aria-hidden="true" focusable="false"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></svg>GitHub</a>
+          <a class="btn-x" href="https://www.npmjs.com/package/escapecat"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-package" aria-hidden="true" focusable="false"><path d="M12 2l9 5v10l-9 5-9-5V7Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/><path d="M7.5 4.5l9 5"/></svg>npm</a>
+        </div>
+      </div>
+      <div><svg class="art" viewBox="0 0 420 240" role="img" aria-label="The cat leaps out of one bracket toward the other">
+  <defs>
+    <linearGradient id="lfur" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#ffa572"/><stop offset=".55" stop-color="#ff7a45"/><stop offset="1" stop-color="#e2541f"/>
+    </linearGradient>
+    <radialGradient id="lhead" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffb488"/><stop offset=".6" stop-color="#ff7d48"/><stop offset="1" stop-color="#e9592a"/>
+    </radialGradient>
+    <linearGradient id="lbelly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1e6"/><stop offset="1" stop-color="#ffd2b5"/>
+    </linearGradient>
+    <linearGradient id="lear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9fb4"/><stop offset="1" stop-color="#ffc9b0"/>
+    </linearGradient>
+    <linearGradient id="ltail" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2541f"/><stop offset=".8" stop-color="#ff8a55"/><stop offset="1" stop-color="#ffc39e"/>
+    </linearGradient>
+    <linearGradient id="lbr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0d7f73"/>
+    </linearGradient>
+    <linearGradient id="lbrside" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0a4f4a"/>
+    </linearGradient>
+    <linearGradient id="ltag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#f6b93b"/>
+    </linearGradient>
+    <radialGradient id="lglass" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".5" stop-color="#bff3ff" stop-opacity=".25"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".15"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="210" cy="228" rx="180" ry="9" class="ill-shadow"/>
+  <g transform="translate(20 40) scale(.72)"><g>
+    <path d="M0 0 H84 V40 H42 V210 H84 V250 H0 Z" fill="url(#lbrside)" transform="translate(12 -10)"/>
+    <path d="M0 0 H84 V40 H42 V210 H84 V250 H0 Z" fill="url(#lbr)"/>
+    <path d="M4 4 H80" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    <path d="M4 6 V244" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+  </g></g>
+  <g transform="translate(400 40) scale(-.72 .72)"><g>
+    <path d="M0 0 H84 V40 H42 V210 H84 V250 H0 Z" fill="url(#lbrside)" transform="translate(12 -10)"/>
+    <path d="M0 0 H84 V40 H42 V210 H84 V250 H0 Z" fill="url(#lbr)"/>
+    <path d="M4 4 H80" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    <path d="M4 6 V244" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+  </g></g>
+  <path d="M110 150 C150 70 270 70 310 150" fill="none" class="ill-dash" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <g class="leaper" transform="translate(210 96) rotate(-8)">
+    <path d="M-70 10 C-96 4 -110 -20 -104 -40" fill="none" stroke="url(#ltail)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M-74 0 C-60 -34 40 -40 66 -6 C72 4 64 24 40 26 L-50 28 C-70 28 -80 16 -74 0 Z" fill="url(#lfur)"/>
+    <path d="M-40 26 L-62 52 M-20 26 L-30 54 M30 22 L50 48 M44 18 L72 36" stroke="#ff8a55" stroke-width="12" stroke-linecap="round"/>
+    <g transform="translate(78 -26) scale(.55)"><g>
+    <path d="M-58 -10 L-62 -72 Q-60 -78 -54 -74 L-18 -44 Z" fill="url(#lhead)"/>
+    <path d="M58 -10 L62 -72 Q60 -78 54 -74 L18 -44 Z" fill="url(#lhead)"/>
+    <path d="M-50 -22 L-53 -62 L-26 -42 Z" fill="url(#lear)"/>
+    <path d="M50 -22 L53 -62 L26 -42 Z" fill="url(#lear)"/>
+    <ellipse cx="0" cy="0" rx="64" ry="52" fill="url(#lhead)"/>
+    <ellipse cx="-22" cy="-30" rx="24" ry="9" fill="#fff" opacity=".22" transform="rotate(-18 -22 -30)"/>
+    <path d="M-8 -48 q2 10 0 16 M0 -50 q2 11 0 18 M8 -48 q2 10 0 16" stroke="#e2541f" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".7"/>
+    <ellipse cx="0" cy="26" rx="30" ry="18" fill="url(#lbelly)" opacity=".9"/>
+    <ellipse cx="-23" cy="2" rx="11" ry="13.5" class="ill-eye"/><ellipse cx="23" cy="2" rx="11" ry="13.5" class="ill-eye"/>
+      <ellipse cx="-23" cy="4" rx="5" ry="9" fill="#2b1f4a"/><ellipse cx="23" cy="4" rx="5" ry="9" fill="#2b1f4a"/>
+      <circle cx="-19" cy="-3" r="4" fill="#fff"/><circle cx="27" cy="-3" r="4" fill="#fff"/>
+      <circle cx="-26" cy="8" r="1.8" fill="#fff" opacity=".8"/><circle cx="20" cy="8" r="1.8" fill="#fff" opacity=".8"/>
+    <ellipse cx="-40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <ellipse cx="40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <path d="M-6 16 Q0 13 6 16 Q3 22 0 23 Q-3 22 -6 16 Z" fill="#ff6f91"/>
+    <path d="M0 23 Q-5 30 -11 27 M0 23 Q6 31 13 26" fill="none" stroke="#2b1f4a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-30 22 L-70 14 M-30 27 L-68 30 M30 22 L70 14 M30 27 L68 30" class="ill-whisker" stroke-width="1.8" stroke-linecap="round"/>
+  </g></g>
+  </g>
+  <path d="M36 110 h30 M30 126 h24 M40 142 h20" class="ill-dash" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer v-ignore>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="../pt/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="ffur" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#ffa572"/><stop offset=".55" stop-color="#ff7a45"/><stop offset="1" stop-color="#e2541f"/>
+    </linearGradient>
+    <radialGradient id="fhead" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffb488"/><stop offset=".6" stop-color="#ff7d48"/><stop offset="1" stop-color="#e9592a"/>
+    </radialGradient>
+    <linearGradient id="fbelly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1e6"/><stop offset="1" stop-color="#ffd2b5"/>
+    </linearGradient>
+    <linearGradient id="fear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9fb4"/><stop offset="1" stop-color="#ffc9b0"/>
+    </linearGradient>
+    <linearGradient id="ftail" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2541f"/><stop offset=".8" stop-color="#ff8a55"/><stop offset="1" stop-color="#ffc39e"/>
+    </linearGradient>
+    <linearGradient id="fbr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0d7f73"/>
+    </linearGradient>
+    <linearGradient id="fbrside" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0a4f4a"/>
+    </linearGradient>
+    <linearGradient id="ftag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#f6b93b"/>
+    </linearGradient>
+    <radialGradient id="fglass" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".5" stop-color="#bff3ff" stop-opacity=".25"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".15"/>
+    </radialGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#fbr)"/>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="none" stroke="#fff" stroke-opacity=".35"/>
+  <path d="M14 14 H24 V18 H18 V46 H24 V50 H14 Z" fill="#0a4f4a" opacity=".55"/>
+  <g transform="translate(36 38) scale(.3)"><g>
+    <path d="M-58 -10 L-62 -72 Q-60 -78 -54 -74 L-18 -44 Z" fill="url(#fhead)"/>
+    <path d="M58 -10 L62 -72 Q60 -78 54 -74 L18 -44 Z" fill="url(#fhead)"/>
+    <path d="M-50 -22 L-53 -62 L-26 -42 Z" fill="url(#fear)"/>
+    <path d="M50 -22 L53 -62 L26 -42 Z" fill="url(#fear)"/>
+    <ellipse cx="0" cy="0" rx="64" ry="52" fill="url(#fhead)"/>
+    <ellipse cx="-22" cy="-30" rx="24" ry="9" fill="#fff" opacity=".22" transform="rotate(-18 -22 -30)"/>
+    <path d="M-8 -48 q2 10 0 16 M0 -50 q2 11 0 18 M8 -48 q2 10 0 16" stroke="#e2541f" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".7"/>
+    <ellipse cx="0" cy="26" rx="30" ry="18" fill="url(#fbelly)" opacity=".9"/>
+    <ellipse cx="-23" cy="2" rx="11" ry="13.5" class="ill-eye"/><ellipse cx="23" cy="2" rx="11" ry="13.5" class="ill-eye"/>
+      <ellipse cx="-23" cy="4" rx="5" ry="9" fill="#2b1f4a"/><ellipse cx="23" cy="4" rx="5" ry="9" fill="#2b1f4a"/>
+      <circle cx="-19" cy="-3" r="4" fill="#fff"/><circle cx="27" cy="-3" r="4" fill="#fff"/>
+      <circle cx="-26" cy="8" r="1.8" fill="#fff" opacity=".8"/><circle cx="20" cy="8" r="1.8" fill="#fff" opacity=".8"/>
+    <ellipse cx="-40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <ellipse cx="40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <path d="M-6 16 Q0 13 6 16 Q3 22 0 23 Q-3 22 -6 16 Z" fill="#ff6f91"/>
+    <path d="M0 23 Q-5 30 -11 27 M0 23 Q6 31 13 26" fill="none" stroke="#2b1f4a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-30 22 L-70 14 M-30 27 L-68 30 M30 22 L70 14 M30 27 L68 30" class="ill-whisker" stroke-width="1.8" stroke-linecap="round"/>
+  </g></g>
+</svg><span>escape<b>cat</b></span></a>
+      <p class="muted" style="margin-top:1rem;max-width:22rem">Escape qualquer string para uma RegExp, exatamente como RegExp.escape.</p>
+    </div>
+    <div>
+      <h4>Projeto</h4>
+      <ul>
+        <li><a href="https://github.com/kwy404/escapecat"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-brand-github" aria-hidden="true" focusable="false"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></svg>GitHub</a></li>
+        <li><a href="https://www.npmjs.com/package/escapecat"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-package" aria-hidden="true" focusable="false"><path d="M12 2l9 5v10l-9 5-9-5V7Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/><path d="M7.5 4.5l9 5"/></svg>npm</a></li>
+        <li><a href="https://github.com/kwy404/escapecat/blob/main/CHANGELOG.md"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-refresh" aria-hidden="true" focusable="false"><path d="M3.79 9.8A8.5 8.5 0 0 1 19.99 9.09"/><path d="M20.68 5.15L19.99 9.09L16.05 8.4"/><path d="M20.21 14.2A8.5 8.5 0 0 1 4.01 14.91"/><path d="M3.32 18.85L4.01 14.91L7.95 15.6"/></svg>Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Documentação</h4>
+      <ul>
+        <li><a href="#playground"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-flask" aria-hidden="true" focusable="false"><path d="M9 3h6"/><path d="M10 3v6.5L5 18.5A2 2 0 0 0 6.75 21.5h10.5A2 2 0 0 0 19 18.5L14 9.5V3"/><path d="M6.94 15h10.12"/></svg>Playground</a></li>
+        <li><a href="#docs"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-book-open" aria-hidden="true" focusable="false"><path d="M12 7c-2-2-5-3-9-3v14c4 0 7 1 9 3 2-2 5-3 9-3V4c-4 0-7 1-9 3Z"/><path d="M12 7v14"/><path d="M6.25 9.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 9.5c-.9 0-1.7 .1-2.5 .4"/><path d="M6.25 13.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 13.5c-.9 0-1.7 .1-2.5 .4"/></svg>API</a></li>
+        <li><a href="https://tc39.es/ecma262/2025/#sec-regexp.escape"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-external-link gf-rtl" aria-hidden="true" focusable="false"><style>[dir=rtl] .gf-rtl,.gf-rtl:dir(rtl){transform:scaleX(-1)}</style><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M11 13l9-9"/><path d="M14 4h6v6"/></svg>ECMAScript 2025</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Feito com</h4>
+      <ul>
+        <li><a href="https://github.com/kwy404/monsoon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-layers" aria-hidden="true" focusable="false"><path d="M12 2.5l9 5-9 5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></svg>Monsoon</a></li>
+        <li><a href="https://github.com/kwy404/Voodoo.js"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-zap" aria-hidden="true" focusable="false"><path d="M13.5 2L4 14h7l-1.5 8L20 10h-7Z"/></svg>Voodoo.js</a></li>
+        <li><a href="https://github.com/kwy404/glyphfox"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-sparkles" aria-hidden="true" focusable="false"><path d="M10 5Q10.96 12.04 18 13Q10.96 13.96 10 21Q9.04 13.96 2 13Q9.04 12.04 10 5Z"/><path d="M19 2Q19.36 4.64 22 5Q19.36 5.36 19 8Q18.64 5.36 16 5Q18.64 4.64 19 2Z"/></svg>glyphfox</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Idioma</h4>
+      <ul><li><a href="../" lang="en"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-globe" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>English</a></li><li><a href="../pt/" lang="pt-BR" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-globe" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Português (Brasil)</a></li><li><a href="../es/" lang="es"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-globe" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Español</a></li><li><a href="../ja/" lang="ja"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.112" stroke-linecap="round" stroke-linejoin="round" class="glyphfox glyphfox-globe" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>日本語</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>Feito com <a href="https://github.com/kwy404/monsoon">Monsoon</a>, <a href="https://github.com/kwy404/Voodoo.js">Voodoo.js</a> and <a href="https://github.com/kwy404/glyphfox">glyphfox</a>.</span>
+    <span>Licença MIT. Criado por <a href="https://github.com/kwy404">Alexandre Kohler</a>.</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveals; without IntersectionObserver everything is shown.
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+<script type="module">
+// The real library, inlined from src/index.js by scripts/build-site.mjs.
+// RegExp.escape is hidden while it loads so that `escape` below is always the
+// portable implementation, shown next to the browser's own function.
+const NATIVE_DESC = Object.getOwnPropertyDescriptor(RegExp, 'escape');
+const NATIVE = NATIVE_DESC && typeof NATIVE_DESC.value === 'function' ? NATIVE_DESC.value : null;
+delete RegExp.escape;
+/**
+ * escapecat: a spec exact ponyfill of RegExp.escape.
+ *
+ * Specification: ECMAScript 2025, section 22.2.5.1 RegExp.escape ( S ) and
+ * section 22.2.5.1.1 EncodeForRegExpEscape ( c ).
+ * https://tc39.es/ecma262/2025/#sec-regexp.escape
+ *
+ * @module escapecat
+ */
+
+/**
+ * Replacement text for every ASCII code unit, or undefined when the code
+ * unit is copied to the output unchanged.
+ * @type {Array<string | undefined>}
+ */
+const ASCII = /* @__PURE__ */ buildAsciiTable();
+
+function buildAsciiTable() {
+  const table = new Array(128);
+  // SyntaxCharacter and U+002F (SOLIDUS) get a plain backslash.
+  for (const ch of '^$\\.*+?()[]{}|/') table[ch.charCodeAt(0)] = '\\' + ch;
+  // ControlEscape characters (Table 65 in ECMAScript 2025).
+  table[9] = '\\t';
+  table[10] = '\\n';
+  table[11] = '\\v';
+  table[12] = '\\f';
+  table[13] = '\\r';
+  // Other punctuators, plus U+0020 SPACE (WhiteSpace), become \xNN.
+  for (const ch of ',-=<>#&!%:;@~\'`" ') table[ch.charCodeAt(0)] = hex2(ch.charCodeAt(0));
+  return table;
+}
+
+/** @param {number} n a value in 0..0xFF */
+function hex2(n) {
+  return (n < 16 ? '\\x0' : '\\x') + n.toString(16);
+}
+
+/** UnicodeEscape ( C ): four lowercase hex digits. @param {number} cu */
+function unicodeEscape(cu) {
+  return '\\u' + cu.toString(16).padStart(4, '0');
+}
+
+/**
+ * WhiteSpace or LineTerminator outside of ASCII: U+00A0, U+FEFF and the
+ * Space_Separator (Zs) characters, plus U+2028 and U+2029.
+ * @param {number} c a code unit greater than 0x7F
+ */
+function isNonAsciiSpace(c) {
+  return c === 0xa0 || c === 0x1680 || c === 0x3000 || c === 0xfeff ||
+    (c >= 0x2000 && (c <= 0x200a || c === 0x2028 || c === 0x2029 || c === 0x202f || c === 0x205f));
+}
+
+/** DecimalDigit or AsciiLetter. @param {number} c */
+function isAsciiAlnum(c) {
+  return (c >= 0x30 && c <= 0x39) || ((c | 0x20) >= 0x61 && (c | 0x20) <= 0x7a);
+}
+
+/**
+ * The portable implementation of the spec algorithm. Written as a method so
+ * that, like the built in, it has no [[Construct]] and is named "escape".
+ */
+const ponyfill = {
+  escape(S) {
+    if (typeof S !== 'string') {
+      throw new TypeError('RegExp.escape: argument must be a string, got ' + (S === null ? 'null' : typeof S));
+    }
+    const len = S.length;
+    let out = '';
+    let last = 0;
+    let i = 0;
+    if (len > 0 && isAsciiAlnum(S.charCodeAt(0))) {
+      out = hex2(S.charCodeAt(0));
+      last = i = 1;
+    }
+    for (; i < len; i++) {
+      const c = S.charCodeAt(i);
+      let rep;
+      if (c < 0x80) {
+        rep = ASCII[c];
+        if (rep === undefined) continue;
+      } else if (c >= 0xd800 && c <= 0xdfff) {
+        if (c <= 0xdbff && i + 1 < len) {
+          const d = S.charCodeAt(i + 1);
+          if (d >= 0xdc00 && d <= 0xdfff) {
+            // A well formed surrogate pair is one supplementary code point,
+            // which is never escaped.
+            i++;
+            continue;
+          }
+        }
+        rep = unicodeEscape(c);
+      } else if (isNonAsciiSpace(c)) {
+        rep = c === 0xa0 ? '\\xa0' : unicodeEscape(c);
+      } else {
+        continue;
+      }
+      if (i > last) out += S.slice(last, i);
+      out += rep;
+      last = i + 1;
+    }
+    return last === 0 ? S : out + S.slice(last);
+  }
+}.escape;
+
+/**
+ * The engine's own RegExp.escape, used only when it is a real built in and
+ * agrees with the spec on a probe string. Early drafts escaped differently,
+ * and some engines mishandle code points above U+FFFF (Bun 1.3 escapes
+ * U+10020 as a surrogate pair because its low half looks like a space).
+ * @type {((S: string) => string) | undefined}
+ */
+const native = /* @__PURE__ */ detectNative();
+
+function detectNative() {
+  const fn = RegExp.escape;
+  if (typeof fn !== 'function') return undefined;
+  if (!/\{\s*\[native code\]\s*\}\s*$/.test(Function.prototype.toString.call(fn))) return undefined;
+  const probe = '1a_,-=<>#&!%:;@~\'`" \t\n\v\f\r\xa0\u2028\ufeff\ud800/^$\\.*+?()[]{}|\ud83d\ude00\ud800\udc20';
+  return fn(probe) === ponyfill(probe) ? fn : undefined;
+}
+
+/**
+ * Escape a string so that it can be used as literal pattern text in a
+ * RegExp, with exactly the output of the standard RegExp.escape.
+ *
+ * Uses the native RegExp.escape when the engine has one, and a portable
+ * implementation of the same algorithm otherwise.
+ *
+ * @param {string} string The text to escape.
+ * @returns {string} Pattern text that matches `string` literally.
+ * @throws {TypeError} When `string` is not a primitive string. There is no
+ *   coercion: numbers, String objects and objects with toString all throw.
+ * @example
+ * escape('1.5$') // '\\x31\\.5\\$'
+ * new RegExp(escape('(c) 2026')).test('(c) 2026') // true
+ */
+function escape(string) {
+  return native === undefined ? ponyfill(string) : native(string);
+}
+
+/**
+ * Define RegExp.escape when the engine does not have it. The installed
+ * function is non enumerable, writable and configurable, has length 1, is
+ * named "escape" and is not a constructor, like the built in.
+ *
+ * @returns {boolean} true when RegExp.escape was added, false when it
+ *   already existed (it is never replaced).
+ */
+function install() {
+  if (typeof RegExp.escape === 'function') return false;
+  Object.defineProperty(RegExp, 'escape', {
+    value: ponyfill,
+    writable: true,
+    enumerable: false,
+    configurable: true
+  });
+  return true;
+}
+
+if (NATIVE_DESC) Object.defineProperty(RegExp, 'escape', NATIVE_DESC);
+
+const T = {"kindLead":"letra ou dígito inicial","kindSyntax":"caractere de sintaxe","kindControl":"escape de controle","kindPunct":"outro pontuador","kindSpace":"espaço em branco ou quebra de linha","kindSurrogate":"surrogate isolado","kindPlain":"mantido como está","presetLone":"surrogate isolado"};
+const ch = (n) => String.fromCharCode(n);
+const SYNTAX = '^$\\.*+?()[]{}|/';
+const CONTROL = { 9: 't', 10: 'n', 11: 'v', 12: 'f', 13: 'r' };
+const PUNCT = ',-=<>#&!%:;@~\'`"';
+const hex = (n, w) => n.toString(16).toUpperCase().padStart(w, '0');
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const pretty = (s) => esc(s).replace(/\\(x[0-9a-f]{2}|u[0-9a-f]{4}|[^xu])/g, '<span class="esc">\\$1</span>');
+const supportedFlags = ['', 'u', 'v'].filter((f) => { try { new RegExp('', f); return true; } catch { return false; } });
+
+function kindOf(c, first, out, cp) {
+  if (first && /[0-9A-Za-z]/.test(c)) return 'lead';
+  if (SYNTAX.includes(c)) return 'syntax';
+  if (CONTROL[cp]) return 'control';
+  if (PUNCT.includes(c)) return 'punct';
+  if (cp >= 0xd800 && cp <= 0xdfff) return 'surrogate';
+  if (out !== c) return 'space';
+  return 'plain';
+}
+const KIND_LABEL = { lead: T.kindLead, syntax: T.kindSyntax, control: T.kindControl, punct: T.kindPunct, space: T.kindSpace, surrogate: T.kindSurrogate, plain: T.kindPlain };
+
+V.config.globals.ec = {
+  hasNative: NATIVE !== null,
+  flags: supportedFlags.map((value) => ({ value })),
+  presets: [
+    { label: '1.5$', value: '1.5$' },
+    { label: 'a-z', value: 'a-z' },
+    { label: 'C:\\temp\\*.txt', value: 'C:\\temp\\*.txt' },
+    { label: '&& || !!', value: '&& || !!' },
+    { label: 'U+2028', value: 'line' + ch(0x2028) + 'break' },
+    { label: T.presetLone, value: 'half ' + ch(0xd83d) + ' cat ' + ch(0xd83d) + ch(0xdc31) },
+    { label: 'tab\\tnew\\nline', value: 'tab\tnew\nline' }
+  ],
+  escape: (s) => escape(s),
+  render: (s) => pretty(escape(s)),
+  renderNative: (s) => (NATIVE ? pretty(NATIVE(s)) : ''),
+  same: (s) => !NATIVE || NATIVE(s) === escape(s),
+  pattern: (s, f) => '/^(?:' + escape(s) + ')$/' + f + '.test(input)',
+  classPattern: (s, f) => '/^[' + escape(s) + ']+$/' + f + '.test(input)',
+  literal: (s, f) => { try { return new RegExp('^(?:' + escape(s) + ')$', f).test(s); } catch { return false; } },
+  inClass: (s, f) => { if (s === '') return true; try { return new RegExp('^[' + escape(s) + ']+$', f).test(s); } catch { return false; } },
+  lines: (s) => Array.from({ length: Math.max(4, s.split('\n').length) }, (_, i) => i + 1),
+  tokens: (s) => {
+    const list = [];
+    let i = 0;
+    for (const c of s) {
+      if (list.length >= 160) break;
+      const cp = c.codePointAt(0);
+      const out = i === 0 ? escape(c) : escape('_' + c).slice(1);
+      const kind = kindOf(c, i === 0, out, cp);
+      const visible = cp > 0x20 && !(cp >= 0x7f && cp <= 0xa0) && kind !== 'space' && kind !== 'surrogate' && kind !== 'control';
+      list.push({ key: i + ':' + cp, src: visible ? c : 'U+' + hex(cp, 4), out, kind, title: 'U+' + hex(cp, 4) + ', ' + KIND_LABEL[kind] });
+      i += c.length;
+    }
+    return list;
+  },
+  copy: (text) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    return Promise.resolve(fallbackCopy(text));
+  }
+};
+
+function fallbackCopy(text) {
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.opacity = '0';
+  document.body.appendChild(area);
+  area.select();
+  try { document.execCommand('copy'); } catch {}
+  area.remove();
+}
+
+const LANGS = Object.assign([{"code":"en","href":"../"},{"code":"pt","href":"../pt/"},{"code":"es","href":"../es/"},{"code":"ja","href":"../ja/"}], { current: 1 });
+// After Voodoo.js has updated the DOM (it batches in a microtask).
+const later = (fn) => setTimeout(fn, 0);
+
+// Voodoo.js handlers pass the current state in and get a setter callback,
+// so the keyboard logic lives here and the state stays in the island.
+const focusLater = (el) => later(() => el && el.focus());
+
+// Theme: Monsoon and the page CSS both read data-theme on <html>. The choice
+// is stored under the same key the Voodoo.js theme uses, so the two agree.
+const root = document.documentElement;
+const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => {
+  const t = root.getAttribute('data-theme');
+  return t ? t === 'dark' : darkQuery.matches;
+};
+const setTheme = (dark) => {
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  root.style.colorScheme = dark ? 'dark' : 'light';
+  try { localStorage.setItem('voodoo:theme', dark ? 'dark' : 'light'); } catch {}
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0b0a16' : '#fbf7f2');
+  return dark;
+};
+
+V.config.globals.ui = {
+  isDark,
+  toggleTheme: () => setTheme(!isDark()),
+  // Language listbox: a button that opens a listbox, following the WAI-ARIA
+  // listbox pattern (aria-activedescendant, arrows, Home, End, Escape).
+  lbToggle(open, set) {
+    set(!open, LANGS.current);
+    if (!open) focusLater(document.getElementById('lang-list'));
+  },
+  lbChoose(i, set) {
+    const lang = LANGS[i];
+    try { localStorage.setItem('escapecat:lang', lang.code); } catch {}
+    set(false, i);
+    if (i !== LANGS.current) location.href = lang.href;
+    else focusLater(document.getElementById('lang-btn'));
+  },
+  lbKey(e, open, active, set) {
+    const n = LANGS.length;
+    const k = e.key;
+    if (!open) {
+      if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Enter' || k === ' ') {
+        e.preventDefault();
+        set(true, k === 'ArrowUp' ? n - 1 : LANGS.current);
+        focusLater(document.getElementById('lang-list'));
+      }
+      return;
+    }
+    if (k === 'ArrowDown') { e.preventDefault(); set(true, (active + 1) % n); }
+    else if (k === 'ArrowUp') { e.preventDefault(); set(true, (active - 1 + n) % n); }
+    else if (k === 'Home') { e.preventDefault(); set(true, 0); }
+    else if (k === 'End') { e.preventDefault(); set(true, n - 1); }
+    else if (k === 'Enter' || k === ' ') { e.preventDefault(); this.lbChoose(active, set); }
+    else if (k === 'Escape') { e.preventDefault(); set(false, active); focusLater(document.getElementById('lang-btn')); }
+    else if (k === 'Tab') { set(false, active); }
+  },
+  lbBlur(e, box, set) {
+    if (!e.relatedTarget || !box.contains(e.relatedTarget)) set(false, LANGS.current);
+  },
+  // Radio group (segmented control) with a roving tabindex.
+  radioKey(e, current, flags, set) {
+    const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    const values = flags.map((f) => f.value);
+    let i = values.indexOf(current);
+    if (e.key in keys) i = (i + keys[e.key] + values.length) % values.length;
+    else if (e.key === 'Home') i = 0;
+    else if (e.key === 'End') i = values.length - 1;
+    else return;
+    e.preventDefault();
+    set(values[i]);
+    const group = e.currentTarget;
+    later(() => group.querySelector('[aria-checked="true"]').focus());
+  },
+  // Tabs with automatic activation.
+  tabKey(e, current, n, set) {
+    let i = current;
+    if (e.key === 'ArrowRight') i = (i + 1) % n;
+    else if (e.key === 'ArrowLeft') i = (i - 1 + n) % n;
+    else if (e.key === 'Home') i = 0;
+    else if (e.key === 'End') i = n - 1;
+    else return;
+    e.preventDefault();
+    set(i);
+    const list = e.currentTarget;
+    later(() => list.querySelector('[aria-selected="true"]').focus());
+  }
+};
+
+V.start();
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Sticky header condenses once the page scrolls.
+const bar = document.querySelector('.bar');
+const onScroll = () => bar.classList.toggle('scrolled', scrollY > 24);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// Hero window: types sample strings and shows the real escape() output.
+const demo = document.getElementById('hero-demo');
+if (demo) {
+  const samples = ['1.5$', '(cats) && [dogs]', 'C:\\temp\\*.txt', 'a-z, A-Z', 'price: $9.99?'];
+  const input = demo.querySelector('[data-in]');
+  const output = demo.querySelector('[data-out]');
+  const nativeBadge = document.querySelector('[data-native-badge]');
+  const show = (s) => {
+    input.textContent = "'" + s + "'";
+    output.innerHTML = "'" + pretty(escape(s)) + "'";
+    if (nativeBadge) nativeBadge.hidden = !NATIVE;
+  };
+  if (reduced) show(samples[1]);
+  else {
+    let i = 0;
+    const run = () => {
+      const s = samples[i++ % samples.length];
+      let n = 0;
+      const step = () => {
+        n++;
+        show(s.slice(0, n));
+        if (n < s.length) setTimeout(step, 70);
+        else setTimeout(run, 2200);
+      };
+      step();
+    };
+    run();
+  }
+}
+
+// Number counters, started when they scroll into view.
+const counters = document.querySelectorAll('[data-count]');
+const count = (el) => {
+  const target = Number(el.dataset.count);
+  const decimals = (el.dataset.count.split('.')[1] || '').length;
+  const fmt = (v) => v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  if (reduced) { el.textContent = fmt(target); return; }
+  const start = performance.now();
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / 1400);
+    el.textContent = fmt(target * (1 - Math.pow(1 - t, 3)));
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+};
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { count(e.target); io.unobserve(e.target); }
+  });
+  counters.forEach((el) => io.observe(el));
+} else counters.forEach(count);
+
+// Gentle parallax on the hero visual.
+const stage = document.querySelector('.stage');
+if (stage && !reduced) {
+  addEventListener('pointermove', (e) => {
+    const x = e.clientX / innerWidth - 0.5;
+    const y = e.clientY / innerHeight - 0.5;
+    stage.style.setProperty('--px', x.toFixed(3));
+    stage.style.setProperty('--py', y.toFixed(3));
+  }, { passive: true });
+  addEventListener('scroll', () => stage.style.setProperty('--sy', Math.min(scrollY, 600).toFixed(0)), { passive: true });
+}
+
+</script>
+</body>
+</html>

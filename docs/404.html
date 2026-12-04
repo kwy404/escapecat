@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 | escapecat</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/escapecat/favicon.svg" type="image/svg+xml">
+<script>
+  try { var t = localStorage.getItem('voodoo:theme'); t = t && t.replace(/"/g, ''); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
+<style>
+  /* ------------------------------------------------------------------ theme
+     Light is the default. Dark applies with data-theme="dark", or with the
+     system preference while no theme was chosen. Monsoon reads the same
+     attribute, so its tokens and these follow one switch. */
+  :root {
+    --seed: #ff7a45;
+    --coral: #ff7a45; --teal: #14b8a6; --violet: #7c5cff;
+    --font-display: 'Bricolage Grotesque', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
+    --font-text: 'Inter', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-sans: var(--font-text);
+
+    --bg: #fbf7f2; --bg-alt: #f5ede3; --bg-deep: #f1e8f8;
+    --ink: #1b1530; --ink-2: #4b4462; --ink-3: #6b6581;
+    --line: rgb(27 21 48 / .09); --line-2: rgb(27 21 48 / .16);
+    --card: rgb(255 255 255 / .72); --card-solid: #ffffff;
+    --shadow: 0 1px 2px rgb(60 30 20 / .06), 0 12px 32px -12px rgb(120 60 30 / .22);
+    --shadow-lg: 0 2px 6px rgb(60 30 20 / .06), 0 40px 80px -30px rgb(120 60 30 / .35);
+    --aurora-1: #ffb38a; --aurora-2: #8ff0df; --aurora-3: #c9b8ff; --aurora-4: #ffe08a; --aurora-o: .75;
+    --code-bg: #fffdfa; --code-bar: #f7f0e8; --code-ink: #2a2342; --code-gutter: #a79dba; --code-line: rgb(27 21 48 / .08);
+    --syn-k: #c2185b; --syn-s: #1b7f4a; --syn-c: #8a8299; --syn-n: #b45309; --syn-f: #1d6fb8; --syn-p: #6b5f86; --syn-esc: #d9480f;
+    --chip-bg: rgb(255 255 255 / .92);
+    --ok: #15803d; --bad: #b91c1c; --dst-lead: #b45309; --dst-syntax: #c2410c; --dst-teal: #0f766e; --dst-violet: #6d28d9; --dst-red: #b91c1c;
+    --ill-shadow: rgb(120 60 30 / .14); --ill-whisker: rgb(43 31 74 / .45); --ill-card: #ffffff; --ill-card-line: rgb(27 21 48 / .12); --ill-text: #2a2342; --ill-dash: rgb(27 21 48 / .3); --ill-z: #7c5cff; --ill-eye: #ffffff;
+    --grain-o: .05;
+    --beam: radial-gradient(closest-side, rgb(255 150 100 / .5), transparent);
+    --switch-bg: linear-gradient(135deg, #ffe0cc, #cdf6ee);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b0a16; --bg-alt: #110f22; --bg-deep: #17122f;
+    --ink: #f4f1ff; --ink-2: #c5bfdc; --ink-3: #9a93b5;
+    --line: rgb(255 255 255 / .08); --line-2: rgb(255 255 255 / .15);
+    --card: rgb(255 255 255 / .045); --card-solid: #15122a;
+    --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 16px 40px -16px rgb(0 0 0 / .7);
+    --shadow-lg: 0 2px 6px rgb(0 0 0 / .4), 0 50px 100px -30px rgb(0 0 0 / .85);
+    --aurora-1: #ff6a3d; --aurora-2: #0fb5a0; --aurora-3: #6b4dff; --aurora-4: #ff3d8b; --aurora-o: .5;
+    --code-bg: #0f0d1f; --code-bar: #17142c; --code-ink: #ece8ff; --code-gutter: #5d5679; --code-line: rgb(255 255 255 / .06);
+    --syn-k: #ff8fb1; --syn-s: #a5e8a0; --syn-c: #8a86a8; --syn-n: #ffd27a; --syn-f: #7fd4ff; --syn-p: #c9c5e6; --syn-esc: #ffb08a;
+    --chip-bg: rgb(30 26 56 / .88);
+    --ok: #86efac; --bad: #fca5a5; --dst-lead: #fcd34d; --dst-syntax: #ffb08a; --dst-teal: #5eead4; --dst-violet: #c4b5fd; --dst-red: #fca5a5;
+    --ill-shadow: rgb(0 0 0 / .45); --ill-whisker: rgb(255 255 255 / .35); --ill-card: #1e1a3a; --ill-card-line: rgb(255 255 255 / .12); --ill-text: #ece8ff; --ill-dash: rgb(255 255 255 / .3); --ill-z: #c9b8ff; --ill-eye: #ffffff;
+    --grain-o: .08;
+    --beam: radial-gradient(closest-side, rgb(255 110 60 / .4), transparent);
+    --switch-bg: linear-gradient(135deg, #2a2350, #0f3a3f);
+  } }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0b0a16; --bg-alt: #110f22; --bg-deep: #17122f;
+    --ink: #f4f1ff; --ink-2: #c5bfdc; --ink-3: #9a93b5;
+    --line: rgb(255 255 255 / .08); --line-2: rgb(255 255 255 / .15);
+    --card: rgb(255 255 255 / .045); --card-solid: #15122a;
+    --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 16px 40px -16px rgb(0 0 0 / .7);
+    --shadow-lg: 0 2px 6px rgb(0 0 0 / .4), 0 50px 100px -30px rgb(0 0 0 / .85);
+    --aurora-1: #ff6a3d; --aurora-2: #0fb5a0; --aurora-3: #6b4dff; --aurora-4: #ff3d8b; --aurora-o: .5;
+    --code-bg: #0f0d1f; --code-bar: #17142c; --code-ink: #ece8ff; --code-gutter: #5d5679; --code-line: rgb(255 255 255 / .06);
+    --syn-k: #ff8fb1; --syn-s: #a5e8a0; --syn-c: #8a86a8; --syn-n: #ffd27a; --syn-f: #7fd4ff; --syn-p: #c9c5e6; --syn-esc: #ffb08a;
+    --chip-bg: rgb(30 26 56 / .88);
+    --ok: #86efac; --bad: #fca5a5; --dst-lead: #fcd34d; --dst-syntax: #ffb08a; --dst-teal: #5eead4; --dst-violet: #c4b5fd; --dst-red: #fca5a5;
+    --ill-shadow: rgb(0 0 0 / .45); --ill-whisker: rgb(255 255 255 / .35); --ill-card: #1e1a3a; --ill-card-line: rgb(255 255 255 / .12); --ill-text: #ece8ff; --ill-dash: rgb(255 255 255 / .3); --ill-z: #c9b8ff; --ill-eye: #ffffff;
+    --grain-o: .08;
+    --beam: radial-gradient(closest-side, rgb(255 110 60 / .4), transparent);
+    --switch-bg: linear-gradient(135deg, #2a2350, #0f3a3f);
+  }
+
+  
+  body { min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font-family: var(--font-text); overflow-x: clip; }
+  .aurora { position: fixed; inset: 0; z-index: -1; opacity: var(--aurora-o); filter: blur(90px); }
+  .aurora i { position: absolute; width: 50vmax; height: 50vmax; border-radius: 50%; }
+  .aurora i:nth-child(1) { background: var(--aurora-1); left: -20vmax; top: -20vmax; } .aurora i:nth-child(2) { background: var(--aurora-2); right: -20vmax; bottom: -20vmax; }
+  .ill-shadow { fill: var(--ill-shadow); } .ill-whisker { stroke: var(--ill-whisker); fill: none; } .ill-card { fill: var(--ill-card); stroke: var(--ill-card-line); stroke-width: 1.5; } .ill-card-fill { fill: var(--ill-card); } .ill-text { fill: var(--ill-text); } .ill-eye { fill: var(--ill-eye); }
+  .art { display: block; width: min(340px, 80vw); height: auto; margin: 0 auto; overflow: visible; }
+  h1 { font: 800 clamp(4rem, 14vw, 8rem)/1 var(--font-display); letter-spacing: -.06em; background: linear-gradient(100deg, #ff6a3d, #ff4f8b 45%, #7c5cff 75%, #14b8a6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p.t { font: 800 1.6rem var(--font-display); letter-spacing: -.02em; margin-top: .6rem; }
+  p.s { color: var(--ink-2); margin-top: .4rem; }
+  a.home { display: inline-flex; margin-top: 1.6rem; padding: .9rem 1.4rem; border-radius: 16px; color: #fff; font-weight: 700; background: linear-gradient(120deg, #ff6a3d, #ff4f7b 55%, #8b5cf6); box-shadow: 0 12px 30px -10px rgb(255 90 80 / .7); }
+  a.home:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+</style>
+</head>
+<body class="antialiased">
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+<main class="text-center px-4" style="padding-block:3rem">
+  <svg class="art" viewBox="0 0 300 220" role="img" aria-label="The cat peeks over a bracket, puzzled">
+  <defs>
+    <linearGradient id="qfur" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#ffa572"/><stop offset=".55" stop-color="#ff7a45"/><stop offset="1" stop-color="#e2541f"/>
+    </linearGradient>
+    <radialGradient id="qhead" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffb488"/><stop offset=".6" stop-color="#ff7d48"/><stop offset="1" stop-color="#e9592a"/>
+    </radialGradient>
+    <linearGradient id="qbelly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1e6"/><stop offset="1" stop-color="#ffd2b5"/>
+    </linearGradient>
+    <linearGradient id="qear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9fb4"/><stop offset="1" stop-color="#ffc9b0"/>
+    </linearGradient>
+    <linearGradient id="qtail" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2541f"/><stop offset=".8" stop-color="#ff8a55"/><stop offset="1" stop-color="#ffc39e"/>
+    </linearGradient>
+    <linearGradient id="qbr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0d7f73"/>
+    </linearGradient>
+    <linearGradient id="qbrside" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0a4f4a"/>
+    </linearGradient>
+    <linearGradient id="qtag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#f6b93b"/>
+    </linearGradient>
+    <radialGradient id="qglass" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".5" stop-color="#bff3ff" stop-opacity=".25"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".15"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(150 110)"><g>
+    <path d="M-58 -10 L-62 -72 Q-60 -78 -54 -74 L-18 -44 Z" fill="url(#qhead)"/>
+    <path d="M58 -10 L62 -72 Q60 -78 54 -74 L18 -44 Z" fill="url(#qhead)"/>
+    <path d="M-50 -22 L-53 -62 L-26 -42 Z" fill="url(#qear)"/>
+    <path d="M50 -22 L53 -62 L26 -42 Z" fill="url(#qear)"/>
+    <ellipse cx="0" cy="0" rx="64" ry="52" fill="url(#qhead)"/>
+    <ellipse cx="-22" cy="-30" rx="24" ry="9" fill="#fff" opacity=".22" transform="rotate(-18 -22 -30)"/>
+    <path d="M-8 -48 q2 10 0 16 M0 -50 q2 11 0 18 M8 -48 q2 10 0 16" stroke="#e2541f" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".7"/>
+    <ellipse cx="0" cy="26" rx="30" ry="18" fill="url(#qbelly)" opacity=".9"/>
+    <ellipse cx="-23" cy="2" rx="11" ry="13.5" class="ill-eye"/><ellipse cx="23" cy="2" rx="11" ry="13.5" class="ill-eye"/>
+      <ellipse cx="-23" cy="4" rx="5" ry="9" fill="#2b1f4a"/><ellipse cx="23" cy="4" rx="5" ry="9" fill="#2b1f4a"/>
+      <circle cx="-19" cy="-3" r="4" fill="#fff"/><circle cx="27" cy="-3" r="4" fill="#fff"/>
+      <circle cx="-26" cy="8" r="1.8" fill="#fff" opacity=".8"/><circle cx="20" cy="8" r="1.8" fill="#fff" opacity=".8"/>
+    <ellipse cx="-40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <ellipse cx="40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <path d="M-6 16 Q0 13 6 16 Q3 22 0 23 Q-3 22 -6 16 Z" fill="#ff6f91"/>
+    <path d="M0 23 Q-5 30 -11 27 M0 23 Q6 31 13 26" fill="none" stroke="#2b1f4a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-30 22 L-70 14 M-30 27 L-68 30 M30 22 L70 14 M30 27 L68 30" class="ill-whisker" stroke-width="1.8" stroke-linecap="round"/>
+  </g></g>
+  <rect x="40" y="150" width="220" height="40" rx="12" fill="url(#qbr)"/>
+  <path d="M46 156 H254" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="112" cy="152" rx="20" ry="11" fill="#ffc4a0"/><ellipse cx="188" cy="152" rx="20" ry="11" fill="#ffc4a0"/>
+  <g transform="translate(242 30)"><rect x="-26" y="-22" width="52" height="44" rx="14" class="ill-card"/><path d="M-6 22 l-8 12 l16 -12 Z" class="ill-card-fill"/>
+  <text x="0" y="10" text-anchor="middle" font-family="Bricolage Grotesque, ui-sans-serif, sans-serif" font-size="30" font-weight="800" fill="#ff7a45">?</text></g>
+</svg>
+  <h1>404</h1>
+  <p class="t">This page slipped away</p>
+  <p class="s">The cat escaped with it. Try the home page instead.</p>
+  <a class="home" href="/escapecat/">Back home</a>
+</main>
+</body>
+</html>

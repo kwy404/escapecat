@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128" role="img" aria-label="escapecat logo"><title>escapecat</title><defs>
+    <linearGradient id="lgfur" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#ffa572"/><stop offset=".55" stop-color="#ff7a45"/><stop offset="1" stop-color="#e2541f"/>
+    </linearGradient>
+    <radialGradient id="lghead" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffb488"/><stop offset=".6" stop-color="#ff7d48"/><stop offset="1" stop-color="#e9592a"/>
+    </radialGradient>
+    <linearGradient id="lgbelly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1e6"/><stop offset="1" stop-color="#ffd2b5"/>
+    </linearGradient>
+    <linearGradient id="lgear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9fb4"/><stop offset="1" stop-color="#ffc9b0"/>
+    </linearGradient>
+    <linearGradient id="lgtail" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2541f"/><stop offset=".8" stop-color="#ff8a55"/><stop offset="1" stop-color="#ffc39e"/>
+    </linearGradient>
+    <linearGradient id="lgbr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0d7f73"/>
+    </linearGradient>
+    <linearGradient id="lgbrside" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0a4f4a"/>
+    </linearGradient>
+    <linearGradient id="lgtag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#f6b93b"/>
+    </linearGradient>
+    <radialGradient id="lgglass" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".5" stop-color="#bff3ff" stop-opacity=".25"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".15"/>
+    </radialGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#lgbr)"/>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="none" stroke="#fff" stroke-opacity=".35"/>
+  <path d="M14 14 H24 V18 H18 V46 H24 V50 H14 Z" fill="#0a4f4a" opacity=".55"/>
+  <g transform="translate(36 38) scale(.3)"><g>
+    <path d="M-58 -10 L-62 -72 Q-60 -78 -54 -74 L-18 -44 Z" fill="url(#lghead)"/>
+    <path d="M58 -10 L62 -72 Q60 -78 54 -74 L18 -44 Z" fill="url(#lghead)"/>
+    <path d="M-50 -22 L-53 -62 L-26 -42 Z" fill="url(#lgear)"/>
+    <path d="M50 -22 L53 -62 L26 -42 Z" fill="url(#lgear)"/>
+    <ellipse cx="0" cy="0" rx="64" ry="52" fill="url(#lghead)"/>
+    <ellipse cx="-22" cy="-30" rx="24" ry="9" fill="#fff" opacity=".22" transform="rotate(-18 -22 -30)"/>
+    <path d="M-8 -48 q2 10 0 16 M0 -50 q2 11 0 18 M8 -48 q2 10 0 16" stroke="#e2541f" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".7"/>
+    <ellipse cx="0" cy="26" rx="30" ry="18" fill="url(#lgbelly)" opacity=".9"/>
+    <ellipse cx="-23" cy="2" rx="11" ry="13.5" class="ill-eye"/><ellipse cx="23" cy="2" rx="11" ry="13.5" class="ill-eye"/>
+      <ellipse cx="-23" cy="4" rx="5" ry="9" fill="#2b1f4a"/><ellipse cx="23" cy="4" rx="5" ry="9" fill="#2b1f4a"/>
+      <circle cx="-19" cy="-3" r="4" fill="#fff"/><circle cx="27" cy="-3" r="4" fill="#fff"/>
+      <circle cx="-26" cy="8" r="1.8" fill="#fff" opacity=".8"/><circle cx="20" cy="8" r="1.8" fill="#fff" opacity=".8"/>
+    <ellipse cx="-40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <ellipse cx="40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
+    <path d="M-6 16 Q0 13 6 16 Q3 22 0 23 Q-3 22 -6 16 Z" fill="#ff6f91"/>
+    <path d="M0 23 Q-5 30 -11 27 M0 23 Q6 31 13 26" fill="none" stroke="#2b1f4a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-30 22 L-70 14 M-30 27 L-68 30 M30 22 L70 14 M30 27 L68 30" class="ill-whisker" stroke-width="1.8" stroke-linecap="round"/>
+  </g></g>
+</svg>
