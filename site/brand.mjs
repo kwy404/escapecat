@@ -12,7 +12,9 @@ const PAPER = {
 const style = (c) => `<style>.i-ink{fill:${c.ink}}.i-line{stroke:${c.ink};fill:none}.i-red{fill:${c.red}}.i-red-s{stroke:${c.red};fill:none}.i-paper{fill:${c.paper}}.i-paper-s{stroke:${c.paper};fill:none}</style>`;
 
 // Nested <svg> elements keep the drawings' own viewBox.
-const place = (svg, x, y, w, h) => svg.replace(/^<svg /, `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
+const place = (svg, x, y, w, h) => svg
+  .replace(/^<svg([^>]*)>/, (m, a) => `<svg${a.replace(/\s(?:width|height|x|y)="[^"]*"/g, '')}>`)
+  .replace(/^<svg /, `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
 
 const SANS = "Archivo, 'Helvetica Neue', Arial, sans-serif";
 const MONO = "'IBM Plex Mono', Consolas, monospace";

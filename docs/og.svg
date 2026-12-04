@@ -10,7 +10,7 @@
 <text x="56" y="500" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="30" fill="#b1ab9e">RegExp.escape for every engine. Spec exact, about 1 KB.</text>
 <rect x="56" y="532" width="330" height="56" fill="none" stroke="#ede7da" stroke-width="1.5"/>
 <text x="76" y="568" font-family="'IBM Plex Mono', Consolas, monospace" font-size="24" fill="#ede7da"><tspan fill="#ff3b2f">$ </tspan>npm i escapecat</text>
-<svg x="784" y="222" width="360" height="402.85714285714283" class="art cat" viewBox="0 0 420 470" width="420" height="470" role="img" aria-label="The escapecat cat, drawn in ink, stepping out of a red square bracket">
+<svg x="784" y="222" width="360" height="402.85714285714283" class="art cat" viewBox="0 0 420 470" role="img" aria-label="The escapecat cat, drawn in ink, stepping out of a red square bracket">
 <defs><filter id="ogb" x="-6%" y="-8%" width="112%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></defs>
 <g filter="url(#ogb)">
   <path class="i-red" d="M46 34 H170 V84 H104 V392 H170 V442 H46 Z"/>
