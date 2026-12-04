@@ -1,6 +1,6 @@
 {
   "name": "escapecat",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Escape any string for a RegExp, exactly like RegExp.escape. Spec exact ponyfill of ES2025 RegExp.escape, uses the native one when present.",
   "keywords": [
     "regexp",
