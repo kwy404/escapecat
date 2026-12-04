@@ -1,0 +1,47 @@
+{
+  "node": "v24.16.0",
+  "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+  "platform": "win32 x64",
+  "date": "2026-12-04",
+  "versions": {
+    "escape-string-regexp": "5.0.0",
+    "lodash.escaperegexp": "4.1.2"
+  },
+  "results": {
+    "short plain (12 chars)": {
+      "escapecat (native path)": 12128180,
+      "RegExp.escape (native)": 12232740,
+      "escapecat (portable)": 24121011,
+      "escape-string-regexp": 8209631,
+      "lodash.escaperegexp": 55520779
+    },
+    "short with syntax (16 chars)": {
+      "escapecat (native path)": 9138748,
+      "RegExp.escape (native)": 9306167,
+      "escapecat (portable)": 10146752,
+      "escape-string-regexp": 3252972,
+      "lodash.escaperegexp": 3579696
+    },
+    "url (60 chars)": {
+      "escapecat (native path)": 3666178,
+      "RegExp.escape (native)": 3611068,
+      "escapecat (portable)": 3631608,
+      "escape-string-regexp": 3022126,
+      "lodash.escaperegexp": 4262644
+    },
+    "prose 10 KB": {
+      "escapecat (native path)": 23777,
+      "RegExp.escape (native)": 22485,
+      "escapecat (portable)": 20367,
+      "escape-string-regexp": 47801,
+      "lodash.escaperegexp": 61814
+    },
+    "plain 10 KB": {
+      "escapecat (native path)": 92622,
+      "RegExp.escape (native)": 86673,
+      "escapecat (portable)": 49265,
+      "escape-string-regexp": 1347580,
+      "lodash.escaperegexp": 2762693
+    }
+  }
+}
