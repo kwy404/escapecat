@@ -1,0 +1,67 @@
+{
+  "name": "escapecat",
+  "version": "0.1.0",
+  "description": "Escape any string for a RegExp, exactly like RegExp.escape. Spec exact ponyfill of ES2025 RegExp.escape, uses the native one when present.",
+  "keywords": [
+    "regexp",
+    "regex",
+    "escape",
+    "regexp-escape",
+    "escape-string-regexp",
+    "escape-regexp",
+    "ponyfill",
+    "polyfill",
+    "es2025",
+    "tc39"
+  ],
+  "homepage": "https://kwy404.github.io/escapecat/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kwy404/escapecat.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kwy404/escapecat/issues"
+  },
+  "license": "MIT",
+  "author": "Alexandre Kohler (https://github.com/kwy404)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.ts",
+        "default": "./src/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./src/index.js",
+  "types": "./index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test",
+    "coverage": "node scripts/build.mjs && node --test --experimental-test-coverage",
+    "bench": "node bench/run.mjs",
+    "size": "node scripts/size.mjs",
+    "site": "node scripts/build-site.mjs",
+    "og": "node scripts/og.mjs",
+    "icons": "node scripts/icons.mjs",
+    "serve": "node scripts/serve.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  }
+}
