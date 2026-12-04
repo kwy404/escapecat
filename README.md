@@ -8,7 +8,7 @@
 [![npm version](https://img.shields.io/npm/v/escapecat?color=ff7a45)](https://www.npmjs.com/package/escapecat)
 [![bundle size](https://img.shields.io/bundlejs/size/escapecat?color=14b8a6)](https://bundlejs.com/?q=escapecat)
 [![CI](https://github.com/kwy404/escapecat/actions/workflows/ci.yml/badge.svg)](https://github.com/kwy404/escapecat/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/escapecat?color=7c5cff)](LICENSE)
+[![license](https://img.shields.io/badge/license-MIT-7c5cff)](LICENSE)
 
 **escapecat** escapes any string for use in a JavaScript regular expression, exactly like the new `RegExp.escape`. It is a spec exact `RegExp.escape` polyfill (a ponyfill: nothing global changes unless you ask) for ECMAScript 2025. `escape(string)` returns exactly what the built in returns, character for character, on every engine: Node 18 to 24, Bun, Deno and browsers with or without the native method. When the engine has a conforming `RegExp.escape`, escapecat calls it; otherwise it runs its own implementation of the same algorithm. About 1 KB gzipped, zero dependencies, tested against the native function over all 1,114,112 code points.
 
