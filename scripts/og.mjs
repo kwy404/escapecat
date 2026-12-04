@@ -29,7 +29,7 @@ const dir = mkdtempSync(join(tmpdir(), 'escapecat-og-'));
 try {
   const html = join(dir, 'og.html');
   writeFileSync(html, `<!doctype html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400&family=Newsreader:ital,opsz,wght@1,6..72,400&display=block">
 <style>html,body{margin:0;width:1200px;height:630px;overflow:hidden}svg{display:block}</style>
 </head><body>${svg}</body></html>`);
   execFileSync(chrome, [

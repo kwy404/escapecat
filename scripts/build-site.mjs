@@ -145,11 +145,11 @@ function chart(t) {
     'escapecat (portable)': t.benchImplPortable
   };
   const colors = {
-    'escapecat (native path)': '#ff7a45',
-    'escapecat (portable)': '#ffb36b',
-    'RegExp.escape (native)': '#14b8a6',
-    'escape-string-regexp': '#8b85b8',
-    'lodash.escaperegexp': '#b3aed3'
+    'escapecat (native path)': 'b-ec',
+    'escapecat (portable)': 'b-port',
+    'RegExp.escape (native)': 'b-native',
+    'escape-string-regexp': 'b-esr',
+    'lodash.escaperegexp': 'b-lodash'
   };
   const groups = Object.entries(bench.results);
   const inputLabels = [t.benchIn1, t.benchIn2, t.benchIn3, t.benchIn4, t.benchIn5];
@@ -163,7 +163,7 @@ function chart(t) {
     for (const [name, ops] of Object.entries(row)) {
       const w = Math.max(2, Math.round((ops / max) * barMax));
       body += `<text class="lbl" x="0" y="${y + 13}">${implLabel[name] || name}</text>`;
-      body += `<rect class="bar" x="${labelW}" y="${y + 2}" width="${w}" height="${rowH - 6}" rx="5" fill="${colors[name]}"><title>${implLabel[name] || name}: ${ops.toLocaleString('en-US')} ops/s</title></rect>`;
+      body += `<rect x="${labelW}" y="${y + 2}" width="${w}" height="${rowH - 6}" rx="5" class="${colors[name]}"><title>${implLabel[name] || name}: ${ops.toLocaleString('en-US')} ops/s</title></rect>`;
       body += `<text class="val" x="${labelW + w + 8}" y="${y + 13}">${fmtOps(ops)}</text>`;
       y += rowH;
     }
@@ -206,6 +206,23 @@ function rules() {
     const out = first ? escape(value) : escape('_' + value).slice(1);
     return `<div class="rule"><b>${htmlEsc(label)}</b><span>${htmlEsc(out)}</span></div>`;
   }).join('');
+}
+
+// ---------------------------------------------------------------- specimen
+// The specimen sheet: every printable ASCII character as a toggle button.
+// Red cells are always escaped, a red corner marks the ones escaped only at
+// the start of a string.
+function cells() {
+  let out = '';
+  for (let cp = 0x20; cp <= 0x7e; cp++) {
+    const c = C(cp);
+    const mid = escape('_' + c).slice(1);
+    const first = escape(c);
+    const cls = mid !== c ? ' x' : first !== c ? ' f' : '';
+    const label = cp === 0x20 ? 'SP' : htmlEsc(c);
+    out += `<button type="button" class="cell${cls}" data-cp="${cp}" aria-label="U+${cp.toString(16).toUpperCase().padStart(4, '0')} ${label}" :aria-pressed="sel === ${cp} ? 'true' : 'false'" :tabindex="sel === ${cp} ? '0' : '-1'" @click="sel = ${cp}"><span class="ch" v-pre>${label}</span><span class="es" v-pre>${htmlEsc(mid)}</span></button>`;
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------- page
@@ -285,7 +302,7 @@ function page(lang) {
   const langLinks = LANGS.map((l, i) =>
     `<li><a href="${langs[i].href}" lang="${LANG_INFO[l].hreflang}"${i === index ? ' aria-current="page"' : ''}>${icon('globe')}${LANG_INFO[l].name}</a></li>`
   ).join('');
-  const heroOut = "'" + htmlEsc(escape('(cats) && [dogs]')).replace(/\\(x[0-9a-f]{2}|u[0-9a-f]{4}|[^xu])/g, '<span class="esc">\\$1</span>') + "'";
+  const heroOut = htmlEsc(escape('(cats) && [dogs]')).replace(/\\(x[0-9a-f]{2}|u[0-9a-f]{4}|[^xu])/g, '<span class="esc">\\$1</span>');
 
   const specials = {
     url: urlFor(lang),
@@ -294,13 +311,11 @@ function page(lang) {
     alternates,
     redirect,
     jsonld,
-    mark: art.mark('k'),
-    mark2: art.mark('f'),
-    mascot: art.mascot('m'),
-    'art:sleepy': art.sleepy('s'),
-    'art:parcel': art.parcel('b'),
-    'art:inspect': art.inspect('i'),
-    'art:leap': art.leap('l'),
+    mark: art.mark(),
+    cat: art.cat('c', t.altCat),
+    'art:sleepy': art.sleepy('s', t.altSleepy),
+    'art:inspect': art.inspect('i', t.altInspect),
+    cells: cells(),
     install,
     langLinks,
     heroOut,
@@ -356,36 +371,47 @@ function notFound() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 | escapecat</title>
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/escapecat/favicon.svg" type="image/svg+xml">
 <script>
-  try { var t = localStorage.getItem('voodoo:theme'); t = t && t.replace(/"/g, ''); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  (function () {
+    var r = document.documentElement, t;
+    try { t = localStorage.getItem('voodoo:theme'); t = t && t.replace(/"/g, ''); if (t === 'dark' || t === 'light') r.setAttribute('data-theme', t); } catch (e) {}
+    var dark = r.getAttribute('data-theme') ? r.getAttribute('data-theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.style.colorScheme = dark ? 'only dark' : 'only light';
+    document.querySelector('meta[name="color-scheme"]').setAttribute('content', r.style.colorScheme);
+  })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
 <style>${tokens}
-  body { min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font-family: var(--font-text); overflow-x: clip; }
-  .aurora { position: fixed; inset: 0; z-index: -1; opacity: var(--aurora-o); filter: blur(90px); }
-  .aurora i { position: absolute; width: 50vmax; height: 50vmax; border-radius: 50%; }
-  .aurora i:nth-child(1) { background: var(--aurora-1); left: -20vmax; top: -20vmax; } .aurora i:nth-child(2) { background: var(--aurora-2); right: -20vmax; bottom: -20vmax; }
-  .ill-shadow { fill: var(--ill-shadow); } .ill-whisker { stroke: var(--ill-whisker); fill: none; } .ill-card { fill: var(--ill-card); stroke: var(--ill-card-line); stroke-width: 1.5; } .ill-card-fill { fill: var(--ill-card); } .ill-text { fill: var(--ill-text); } .ill-eye { fill: var(--ill-eye); }
-  .art { display: block; width: min(340px, 80vw); height: auto; margin: 0 auto; overflow: visible; }
-  h1 { font: 800 clamp(4rem, 14vw, 8rem)/1 var(--font-display); letter-spacing: -.06em; background: linear-gradient(100deg, #ff6a3d, #ff4f8b 45%, #7c5cff 75%, #14b8a6); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  p.t { font: 800 1.6rem var(--font-display); letter-spacing: -.02em; margin-top: .6rem; }
-  p.s { color: var(--ink-2); margin-top: .4rem; }
-  a.home { display: inline-flex; margin-top: 1.6rem; padding: .9rem 1.4rem; border-radius: 16px; color: #fff; font-weight: 700; background: linear-gradient(120deg, #ff6a3d, #ff4f7b 55%, #8b5cf6); box-shadow: 0 12px 30px -10px rgb(255 90 80 / .7); }
-  a.home:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+  body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--sans); overflow-x: clip; }
+  .i-ink { fill: currentColor; } .i-line { stroke: currentColor; fill: none; } .i-red { fill: var(--red); } .i-red-s { stroke: var(--red); fill: none; } .i-paper { fill: var(--paper); } .i-paper-s { stroke: var(--paper); fill: none; }
+  main { width: min(1320px, 100% - 48px); margin-inline: auto; padding-block: 24px 48px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
+  .top { grid-column: 1 / -1; display: flex; justify-content: space-between; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); padding-block: .55rem; font: 700 .74rem var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  h1 { grid-column: 1 / span 7; margin: 2rem 0 0; font: 900 clamp(7rem, 30vw, 26rem)/.8 var(--sans); font-stretch: 70%; letter-spacing: -.05em; color: var(--red); }
+  .art { grid-column: 8 / span 5; display: block; width: 100%; height: auto; }
+  .txt { grid-column: 1 / span 7; border-top: 1px solid var(--ink); margin-top: 2rem; padding-top: 1rem; }
+  p.t { margin: 0; font: 900 clamp(1.8rem, 4vw, 3rem)/1 var(--sans); font-stretch: 80%; }
+  p.s { margin: .6rem 0 0; font: italic 400 1.2rem/1.45 var(--serif); color: var(--ink-2); }
+  a.home { display: inline-flex; margin-top: 1.6rem; padding: .9rem 1.4rem; background: var(--ink); color: var(--paper); font-weight: 800; text-decoration: none; }
+  a.home:hover { background: var(--red); color: #fff; }
+  a.home:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  @media (max-width: 720px) { h1, .art, .txt { grid-column: 1 / -1; } .art { max-width: 320px; } }
 </style>
 </head>
-<body class="antialiased">
-<div class="aurora" aria-hidden="true"><i></i><i></i></div>
-<main class="text-center px-4" style="padding-block:3rem">
-  ${art.peek('q')}
+<body>
+<main>
+  <div class="top"><span>escapecat</span><span>404</span></div>
   <h1>404</h1>
-  <p class="t">${t.notFoundTitle}</p>
-  <p class="s">${t.notFoundText}</p>
-  <a class="home" href="/escapecat/">${t.notFoundHome}</a>
+  ${art.away('q')}
+  <div class="txt">
+    <p class="t">${t.notFoundTitle}</p>
+    <p class="s">${t.notFoundText}</p>
+    <a class="home" href="/escapecat/">${t.notFoundHome}</a>
+  </div>
 </main>
 </body>
 </html>
