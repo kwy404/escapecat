@@ -1,14 +1,14 @@
-[English](README.md) | [Português (Brasil)](README.pt.md) | **Español** | [日本語](README.ja.md)
+[English](../README.md) | [Português (Brasil)](README.pt.md) | **Español** | [日本語](README.ja.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="escapecat: escapa cualquier cadena para una RegExp, exactamente como RegExp.escape" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/banner-dark.svg">
+  <img src="../assets/banner-light.svg" alt="escapecat: escapa cualquier cadena para una RegExp, exactamente como RegExp.escape" width="100%">
 </picture>
 
 [![npm version](https://img.shields.io/npm/v/escapecat?color=ff7a45)](https://www.npmjs.com/package/escapecat)
 [![bundle size](https://img.shields.io/bundlejs/size/escapecat?color=14b8a6)](https://bundlejs.com/?q=escapecat)
 [![CI](https://github.com/kwy404/escapecat/actions/workflows/ci.yml/badge.svg)](https://github.com/kwy404/escapecat/actions/workflows/ci.yml)
-[![license](https://img.shields.io/badge/license-MIT-7c5cff)](LICENSE)
+[![license](https://img.shields.io/badge/license-MIT-7c5cff)](../LICENSE)
 
 **escapecat** escapa cualquier cadena para usarla en una expresión regular de JavaScript, exactamente como el nuevo `RegExp.escape`. Es un polyfill de `RegExp.escape` fiel a la especificación de ECMAScript 2025 (un ponyfill: no cambia nada global salvo que lo pidas). `escape(string)` devuelve exactamente lo mismo que el método nativo, carácter por carácter, en cualquier motor: Node 18 a 24, Bun, Deno y navegadores, tengan o no el método nativo. Cuando el motor tiene un `RegExp.escape` conforme a la especificación, escapecat lo llama; si no, ejecuta su propia implementación del mismo algoritmo. Pesa cerca de 1 KB con gzip, no tiene dependencias y está probado contra la función nativa en los 1,114,112 puntos de código.
 
@@ -164,4 +164,4 @@ El [sitio web](https://kwy404.github.io/escapecat/) (en inglés, portugués, esp
 
 ## Licencia
 
-[MIT](LICENSE), copyright 2026 Alexandre Kohler ([GitHub](https://github.com/kwy404)).
+[MIT](../LICENSE), copyright 2026 Alexandre Kohler ([GitHub](https://github.com/kwy404)).

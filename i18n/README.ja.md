@@ -1,14 +1,14 @@
-[English](README.md) | [Português (Brasil)](README.pt.md) | [Español](README.es.md) | **日本語**
+[English](../README.md) | [Português (Brasil)](README.pt.md) | [Español](README.es.md) | **日本語**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="escapecat: どんな文字列も RegExp 用にエスケープ。RegExp.escape とまったく同じ結果" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/banner-dark.svg">
+  <img src="../assets/banner-light.svg" alt="escapecat: どんな文字列も RegExp 用にエスケープ。RegExp.escape とまったく同じ結果" width="100%">
 </picture>
 
 [![npm version](https://img.shields.io/npm/v/escapecat?color=ff7a45)](https://www.npmjs.com/package/escapecat)
 [![bundle size](https://img.shields.io/bundlejs/size/escapecat?color=14b8a6)](https://bundlejs.com/?q=escapecat)
 [![CI](https://github.com/kwy404/escapecat/actions/workflows/ci.yml/badge.svg)](https://github.com/kwy404/escapecat/actions/workflows/ci.yml)
-[![license](https://img.shields.io/badge/license-MIT-7c5cff)](LICENSE)
+[![license](https://img.shields.io/badge/license-MIT-7c5cff)](../LICENSE)
 
 **escapecat** は、JavaScript の正規表現で使う文字列を、新しい `RegExp.escape` とまったく同じようにエスケープします。ECMAScript 2025 の `RegExp.escape` を仕様どおりに再現するポリフィル (ponyfill なので、頼まない限りグローバルは変更しません) です。`escape(string)` は、Node 18 から 24、Bun、Deno、そしてネイティブメソッドの有無を問わずブラウザなど、どのエンジンでも組み込みとまったく同じ結果を一文字一文字返します。エンジンが仕様に準拠した `RegExp.escape` を持っている場合、escapecat はそれを呼び出します。持っていない場合は、同じアルゴリズムを独自に実装したものを実行します。gzip 後で約 1 KB、依存関係はゼロで、1,114,112 個すべてのコードポイントについてネイティブ関数と照合してテストしています。
 
@@ -164,4 +164,4 @@ ESM(`import`)と CommonJS(`require`)のエントリー、その両方に対応�
 
 ## ライセンス
 
-[MIT](LICENSE)、copyright 2026 Alexandre Kohler([GitHub](https://github.com/kwy404))。
+[MIT](../LICENSE)、copyright 2026 Alexandre Kohler([GitHub](https://github.com/kwy404))。

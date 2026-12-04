@@ -1,4 +1,4 @@
-**English** | [Portuguese (Brazil)](README.pt.md) | [Spanish](README.es.md) | [Japanese](README.ja.md)
+**English** | [Portuguese (Brazil)](i18n/README.pt.md) | [Spanish](i18n/README.es.md) | [Japanese](i18n/README.ja.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
