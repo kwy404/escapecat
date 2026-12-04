@@ -1,140 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520" role="img" aria-label="escapecat: RegExp.escape for every engine">
-<title>escapecat: RegExp.escape for every engine</title><style>.ill-shadow{fill:rgba(120,60,30,.16)}.ill-whisker{stroke:rgba(43,31,74,.45);fill:none}.ill-card{fill:#ffffff;stroke:rgba(27,21,48,.12);stroke-width:1.5}.ill-card-fill{fill:#ffffff}.ill-text{fill:#2a2342}.ill-dash{stroke:rgba(27,21,48,.3);fill:none}.ill-z{fill:#7c5cff}.ill-eye{fill:#fff}</style>
-<defs>
-  <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7ef"/><stop offset="1" stop-color="#f1fbf8"/></linearGradient>
-  <radialGradient id="cg1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb38a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb38a" stop-opacity="0"/></radialGradient>
-  <radialGradient id="cg2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8ff0df" stop-opacity=".6"/><stop offset="1" stop-color="#8ff0df" stop-opacity="0"/></radialGradient>
-  <radialGradient id="cg3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c9b8ff" stop-opacity=".5"/><stop offset="1" stop-color="#c9b8ff" stop-opacity="0"/></radialGradient>
-  <linearGradient id="ctext" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6a3d"/><stop offset=".45" stop-color="#ff4f8b"/><stop offset="1" stop-color="#7c5cff"/></linearGradient>
-</defs>
-<rect width="1280" height="520" fill="url(#cbg)"/>
-<circle cx="998.4000000000001" cy="218.4" r="280.6349206349206" fill="url(#cg1)"/>
-<circle cx="1216" cy="52" r="247.6190476190476" fill="url(#cg2)"/>
-<circle cx="128" cy="494" r="264.1269841269841" fill="url(#cg3)"/>
-<svg x="52.82539682539682" y="49.52380952380952" width="52.82539682539682" height="52.82539682539682" class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs>
-    <linearGradient id="ogfur" x1="0" y1="0" x2="0.35" y2="1">
-      <stop offset="0" stop-color="#ffa572"/><stop offset=".55" stop-color="#ff7a45"/><stop offset="1" stop-color="#e2541f"/>
-    </linearGradient>
-    <radialGradient id="oghead" cx=".38" cy=".3" r=".8">
-      <stop offset="0" stop-color="#ffb488"/><stop offset=".6" stop-color="#ff7d48"/><stop offset="1" stop-color="#e9592a"/>
-    </radialGradient>
-    <linearGradient id="ogbelly" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff1e6"/><stop offset="1" stop-color="#ffd2b5"/>
-    </linearGradient>
-    <linearGradient id="ogear" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ff9fb4"/><stop offset="1" stop-color="#ffc9b0"/>
-    </linearGradient>
-    <linearGradient id="ogtail" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#e2541f"/><stop offset=".8" stop-color="#ff8a55"/><stop offset="1" stop-color="#ffc39e"/>
-    </linearGradient>
-    <linearGradient id="ogbr" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0d7f73"/>
-    </linearGradient>
-    <linearGradient id="ogbrside" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0a4f4a"/>
-    </linearGradient>
-    <linearGradient id="ogtag" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#f6b93b"/>
-    </linearGradient>
-    <radialGradient id="ogglass" cx=".35" cy=".3" r=".8">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".5" stop-color="#bff3ff" stop-opacity=".25"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".15"/>
-    </radialGradient>
-  </defs>
-  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#ogbr)"/>
-  <rect x="3" y="3" width="58" height="58" rx="16" fill="none" stroke="#fff" stroke-opacity=".35"/>
-  <path d="M14 14 H24 V18 H18 V46 H24 V50 H14 Z" fill="#0a4f4a" opacity=".55"/>
-  <g transform="translate(36 38) scale(.3)"><g>
-    <path d="M-58 -10 L-62 -72 Q-60 -78 -54 -74 L-18 -44 Z" fill="url(#oghead)"/>
-    <path d="M58 -10 L62 -72 Q60 -78 54 -74 L18 -44 Z" fill="url(#oghead)"/>
-    <path d="M-50 -22 L-53 -62 L-26 -42 Z" fill="url(#ogear)"/>
-    <path d="M50 -22 L53 -62 L26 -42 Z" fill="url(#ogear)"/>
-    <ellipse cx="0" cy="0" rx="64" ry="52" fill="url(#oghead)"/>
-    <ellipse cx="-22" cy="-30" rx="24" ry="9" fill="#fff" opacity=".22" transform="rotate(-18 -22 -30)"/>
-    <path d="M-8 -48 q2 10 0 16 M0 -50 q2 11 0 18 M8 -48 q2 10 0 16" stroke="#e2541f" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".7"/>
-    <ellipse cx="0" cy="26" rx="30" ry="18" fill="url(#ogbelly)" opacity=".9"/>
-    <ellipse cx="-23" cy="2" rx="11" ry="13.5" class="ill-eye"/><ellipse cx="23" cy="2" rx="11" ry="13.5" class="ill-eye"/>
-      <ellipse cx="-23" cy="4" rx="5" ry="9" fill="#2b1f4a"/><ellipse cx="23" cy="4" rx="5" ry="9" fill="#2b1f4a"/>
-      <circle cx="-19" cy="-3" r="4" fill="#fff"/><circle cx="27" cy="-3" r="4" fill="#fff"/>
-      <circle cx="-26" cy="8" r="1.8" fill="#fff" opacity=".8"/><circle cx="20" cy="8" r="1.8" fill="#fff" opacity=".8"/>
-    <ellipse cx="-40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
-    <ellipse cx="40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
-    <path d="M-6 16 Q0 13 6 16 Q3 22 0 23 Q-3 22 -6 16 Z" fill="#ff6f91"/>
-    <path d="M0 23 Q-5 30 -11 27 M0 23 Q6 31 13 26" fill="none" stroke="#2b1f4a" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M-30 22 L-70 14 M-30 27 L-68 30 M30 22 L70 14 M30 27 L68 30" class="ill-whisker" stroke-width="1.8" stroke-linecap="round"/>
-  </g></g>
-</svg>
-<text x="118.85714285714285" y="85.84126984126983" font-family="'Bricolage Grotesque', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="33.01587301587301" letter-spacing="-1" fill="#1b1530">escape<tspan fill="#ff7a45">cat</tspan></text>
-<text x="52.82539682539682" y="222.85714285714283" font-family="'Bricolage Grotesque', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="67.68253968253968" letter-spacing="-3" fill="#1b1530">Escape anything.</text>
-<text x="52.82539682539682" y="297.1428571428571" font-family="'Bricolage Grotesque', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="67.68253968253968" letter-spacing="-3" fill="url(#ctext)">Match it exactly.</text>
-<text x="52.82539682539682" y="353.26984126984127" font-family="'Bricolage Grotesque', 'Segoe UI', Arial, sans-serif" font-weight="500" font-size="21.46031746031746" fill="#4b4462">RegExp.escape for every engine. Spec exact, about 1 KB.</text>
-<rect x="52.82539682539682" y="392.88888888888886" width="272.38095238095235" height="52.82539682539682" rx="14.857142857142856" fill="#ffffff" stroke="rgba(27,21,48,.12)"/>
-<text x="75.93650793650794" y="426.73015873015873" font-family="'JetBrains Mono', Consolas, monospace" font-weight="600" font-size="21.46031746031746" fill="#1b1530"><tspan fill="#14b8a6">$ </tspan>npm i escapecat</text>
-<svg x="908.5714285714287" y="123.8095238095238" width="338.4126984126984" height="318.50606909430434" class="art mascot" viewBox="0 0 340 320" role="img" aria-label="The escapecat mascot, a ginger cat slipping out of a square bracket">
-  <defs>
-    <linearGradient id="ogmfur" x1="0" y1="0" x2="0.35" y2="1">
-      <stop offset="0" stop-color="#ffa572"/><stop offset=".55" stop-color="#ff7a45"/><stop offset="1" stop-color="#e2541f"/>
-    </linearGradient>
-    <radialGradient id="ogmhead" cx=".38" cy=".3" r=".8">
-      <stop offset="0" stop-color="#ffb488"/><stop offset=".6" stop-color="#ff7d48"/><stop offset="1" stop-color="#e9592a"/>
-    </radialGradient>
-    <linearGradient id="ogmbelly" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff1e6"/><stop offset="1" stop-color="#ffd2b5"/>
-    </linearGradient>
-    <linearGradient id="ogmear" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ff9fb4"/><stop offset="1" stop-color="#ffc9b0"/>
-    </linearGradient>
-    <linearGradient id="ogmtail" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#e2541f"/><stop offset=".8" stop-color="#ff8a55"/><stop offset="1" stop-color="#ffc39e"/>
-    </linearGradient>
-    <linearGradient id="ogmbr" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0d7f73"/>
-    </linearGradient>
-    <linearGradient id="ogmbrside" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0a4f4a"/>
-    </linearGradient>
-    <linearGradient id="ogmtag" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#f6b93b"/>
-    </linearGradient>
-    <radialGradient id="ogmglass" cx=".35" cy=".3" r=".8">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".5" stop-color="#bff3ff" stop-opacity=".25"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".15"/>
-    </radialGradient>
-  </defs>
-  <ellipse cx="175" cy="300" rx="128" ry="13" class="ill-shadow"/>
-  <g transform="translate(28 40)"><g>
-    <path d="M0 0 H84 V40 H42 V210 H84 V250 H0 Z" fill="url(#ogmbrside)" transform="translate(12 -10)"/>
-    <path d="M0 0 H84 V40 H42 V210 H84 V250 H0 Z" fill="url(#ogmbr)"/>
-    <path d="M4 4 H80" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
-    <path d="M4 6 V244" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
-  </g></g>
-  <path class="tail" d="M262 286 C318 280 330 220 300 196 C288 186 276 196 284 206" fill="none" stroke="url(#ogmtail)" stroke-width="20" stroke-linecap="round"/>
-  <path d="M118 296 C108 226 128 168 186 160 C246 152 284 200 284 252 C284 276 278 290 268 296 Z" fill="url(#ogmfur)"/>
-  <path d="M150 290 C146 246 160 210 192 206 C226 204 240 240 236 290 Z" fill="url(#ogmbelly)"/>
-  <path d="M138 190 C150 178 170 172 186 172" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round" fill="none"/>
-  <path d="M248 214 q10 8 12 22 M256 236 q8 8 8 20" stroke="#e2541f" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>
-  <g transform="translate(28 40)"><path d="M0 210 H84 V250 H0 Z" fill="url(#ogmbr)"/><path d="M4 214 H80" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></g>
-  <ellipse cx="128" cy="250" rx="20" ry="11" fill="#ffb385"/>
-  <path d="M118 250 v-5 M128 248 v-6 M138 250 v-5" stroke="#e2541f" stroke-width="2" stroke-linecap="round" opacity=".6"/>
-  <ellipse cx="176" cy="294" rx="22" ry="10" fill="#ffc4a0"/><ellipse cx="222" cy="294" rx="22" ry="10" fill="#ffc4a0"/>
-  <path d="M138 176 Q190 196 240 172" fill="none" stroke="#14b8a6" stroke-width="9" stroke-linecap="round"/>
-  <g class="tag"><circle cx="190" cy="196" r="13" fill="url(#ogmtag)" stroke="#d98a12" stroke-width="1.5"/><text x="190" y="202" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="17" font-weight="700" fill="#7a4a00">\</text></g>
-  <g class="head" transform="translate(190 112)"><g>
-    <path d="M-58 -10 L-62 -72 Q-60 -78 -54 -74 L-18 -44 Z" fill="url(#ogmhead)"/>
-    <path d="M58 -10 L62 -72 Q60 -78 54 -74 L18 -44 Z" fill="url(#ogmhead)"/>
-    <path d="M-50 -22 L-53 -62 L-26 -42 Z" fill="url(#ogmear)"/>
-    <path d="M50 -22 L53 -62 L26 -42 Z" fill="url(#ogmear)"/>
-    <ellipse cx="0" cy="0" rx="64" ry="52" fill="url(#ogmhead)"/>
-    <ellipse cx="-22" cy="-30" rx="24" ry="9" fill="#fff" opacity=".22" transform="rotate(-18 -22 -30)"/>
-    <path d="M-8 -48 q2 10 0 16 M0 -50 q2 11 0 18 M8 -48 q2 10 0 16" stroke="#e2541f" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".7"/>
-    <ellipse cx="0" cy="26" rx="30" ry="18" fill="url(#ogmbelly)" opacity=".9"/>
-    <ellipse cx="-23" cy="2" rx="11" ry="13.5" class="ill-eye"/><ellipse cx="23" cy="2" rx="11" ry="13.5" class="ill-eye"/>
-      <ellipse cx="-23" cy="4" rx="5" ry="9" fill="#2b1f4a"/><ellipse cx="23" cy="4" rx="5" ry="9" fill="#2b1f4a"/>
-      <circle cx="-19" cy="-3" r="4" fill="#fff"/><circle cx="27" cy="-3" r="4" fill="#fff"/>
-      <circle cx="-26" cy="8" r="1.8" fill="#fff" opacity=".8"/><circle cx="20" cy="8" r="1.8" fill="#fff" opacity=".8"/>
-    <ellipse cx="-40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
-    <ellipse cx="40" cy="20" rx="10" ry="6" fill="#ff6f91" opacity=".35"/>
-    <path d="M-6 16 Q0 13 6 16 Q3 22 0 23 Q-3 22 -6 16 Z" fill="#ff6f91"/>
-    <path d="M0 23 Q-5 30 -11 27 M0 23 Q6 31 13 26" fill="none" stroke="#2b1f4a" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M-30 22 L-70 14 M-30 27 L-68 30 M30 22 L70 14 M30 27 L68 30" class="ill-whisker" stroke-width="1.8" stroke-linecap="round"/>
-  </g></g>
+<title>escapecat: RegExp.escape for every engine</title><style>.i-ink{fill:#141414}.i-line{stroke:#141414;fill:none}.i-red{fill:#e3001b}.i-red-s{stroke:#e3001b;fill:none}.i-paper{fill:#f2ede3}.i-paper-s{stroke:#f2ede3;fill:none}</style>
+<rect width="1280" height="520" fill="#f2ede3"/>
+<text x="41.269841269841265" y="123.8095238095238" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-stretch="112%" font-size="141.96825396825395" letter-spacing="-6.603174603174603" fill="#141414">escape<tspan fill="#e3001b">cat</tspan></text>
+<rect x="46.22222222222222" y="146.9206349206349" width="1187.5555555555557" height="4.1269841269841265" fill="#141414"/>
+<text xml:space="preserve" x="46.22222222222222" y="170.03174603174602" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="12.38095238095238" letter-spacing="1.9809523809523808" fill="#141414">NO. 01   ECMASCRIPT 2025   22.2.5.1 REGEXP.ESCAPE</text>
+<rect x="46.22222222222222" y="179.93650793650792" width="1187.5555555555557" height="1.2380952380952381" fill="#141414"/>
+<text x="46.22222222222222" y="280.6349206349206" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-stretch="72%" font-size="85.84126984126983" letter-spacing="-2.4761904761904763" fill="#141414">Escape anything.</text>
+<text x="46.22222222222222" y="359.87301587301585" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-stretch="72%" font-size="85.84126984126983" letter-spacing="-2.4761904761904763" fill="#e3001b">Match it exactly.</text>
+<text x="46.22222222222222" y="412.69841269841265" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="24.76190476190476" fill="#57534c">RegExp.escape for every engine. Spec exact, about 1 KB.</text>
+<rect x="46.22222222222222" y="439.1111111111111" width="272.38095238095235" height="46.22222222222222" fill="none" stroke="#141414" stroke-width="1.2380952380952381"/>
+<text x="62.73015873015873" y="468.8253968253968" font-family="'IBM Plex Mono', Consolas, monospace" font-size="19.80952380952381" fill="#141414"><tspan fill="#e3001b">$ </tspan>npm i escapecat</text>
+<svg x="936.6349206349207" y="183.23809523809524" width="297.1428571428571" height="332.517006802721" class="art cat" viewBox="0 0 420 470" width="420" height="470" role="img" aria-label="The escapecat cat, drawn in ink, stepping out of a red square bracket">
+<defs><filter id="ogb" x="-6%" y="-8%" width="112%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></defs>
+<g filter="url(#ogb)">
+  <path class="i-red" d="M46 34 H170 V84 H104 V392 H170 V442 H46 Z"/>
+  <path class="i-ink" d="M28 452 C140 443 300 444 404 449 C300 455 140 458 28 459 Z"/>
+  <path class="i-ink" d="M196 128 C191 98 195 72 204 50 C222 70 237 87 248 100 Z"/>
+  <path class="i-ink" d="M262 98 C277 83 293 67 314 52 C320 78 320 104 313 132 Z"/>
+  <path class="i-ink" d="M191 152 C189 112 218 91 255 91 C292 91 318 114 318 153 C318 191 289 213 255 213 C220 213 193 191 191 152 Z"/>
+  <path class="i-ink" d="M222 204 C195 230 185 272 189 320 C192 362 185 402 181 442 L262 442 C262 425 268 414 279 409 C291 418 297 430 299 442 L374 442 C389 396 385 330 358 279 C331 230 295 208 268 207 Z"/>
+  <path class="i-line" d="M202 326 C190 357 170 384 150 393" stroke-width="28" stroke-linecap="round"/>
+  <ellipse class="i-ink" cx="140" cy="394" rx="24" ry="11"/>
+  <path class="i-line" d="M372 432 C412 424 421 380 403 349 C394 334 381 333 375 344" stroke-width="17" stroke-linecap="round"/>
+</g>
+<path class="i-paper" d="M213 149 C221 139 234 139 241 149 C234 156 221 156 213 149 Z"/>
+<path class="i-paper" d="M268 149 C275 139 288 139 296 149 C288 156 275 156 268 149 Z"/>
+<ellipse class="i-ink" cx="228" cy="148" rx="2.4" ry="6"/>
+<ellipse class="i-ink" cx="282" cy="148" rx="2.4" ry="6"/>
+<path class="i-red" d="M248 170 L262 170 L255 178 Z"/>
+<g class="i-line" stroke-width="2.4" stroke-linecap="round">
+  <path d="M196 172 C170 168 150 170 128 177"/><path d="M198 183 C176 185 157 191 141 202"/>
+  <path d="M314 172 C338 166 358 166 382 172"/><path d="M312 183 C334 185 352 191 367 202"/>
+</g>
+<g class="i-paper-s" stroke-width="2" stroke-linecap="round" opacity=".55">
+  <path d="M214 252 C230 242 251 240 270 248"/><path d="M205 302 C219 292 236 290 251 296"/>
+  <path d="M330 300 C340 330 342 362 338 392"/><path d="M230 110 C244 104 262 104 276 110"/>
+</g>
 </svg>
 </svg>
