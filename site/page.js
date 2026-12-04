@@ -63,6 +63,24 @@ V.config.globals.ec = {
     }
     return list;
   },
+  // Proofreader's marks: every character that escaping changes, numbered.
+  notes: (s) => {
+    const marks = [];
+    for (const t of V.config.globals.ec.tokens(s)) {
+      if (t.kind === 'plain') continue;
+      marks.push({ key: t.key, n: marks.length + 1, src: t.src, out: t.out, label: KIND_LABEL[t.kind] });
+      if (marks.length >= 60) break;
+    }
+    return marks;
+  },
+  // Specimen sheet: one printable ASCII character and its rule.
+  spec: (cp) => {
+    const c = ch(cp);
+    const mid = escape('_' + c).slice(1);
+    const first = escape(c);
+    const kind = kindOf(c, mid === c && first !== c, mid, cp);
+    return { glyph: cp === 32 ? 'SP' : c, code: 'U+' + hex(cp, 4), mid, first, kind: KIND_LABEL[kind] };
+  },
   copy: (text) => {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
     return Promise.resolve(fallbackCopy(text));
@@ -97,11 +115,16 @@ const isDark = () => {
   const t = root.getAttribute('data-theme');
   return t ? t === 'dark' : darkQuery.matches;
 };
+// Voodoo.js also writes a plain light or dark colorScheme when it starts; the
+// page CSS keeps "only light" and "only dark" with !important so browsers that
+// force dark pages leave the chosen theme alone.
 const setTheme = (dark) => {
   root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  root.style.colorScheme = dark ? 'dark' : 'light';
+  const scheme = dark ? 'only dark' : 'only light';
+  root.style.colorScheme = scheme;
+  document.querySelector('meta[name="color-scheme"]').setAttribute('content', scheme);
   try { localStorage.setItem('voodoo:theme', dark ? 'dark' : 'light'); } catch {}
-  document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0b0a16' : '#fbf7f2');
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0f0f0e' : '#f2ede3');
   return dark;
 };
 
@@ -157,6 +180,23 @@ V.config.globals.ui = {
     const group = e.currentTarget;
     later(() => group.querySelector('[aria-checked="true"]').focus());
   },
+  // Specimen sheet: a grid of toggle buttons with a roving tabindex.
+  gridKey(e, set) {
+    const cells = [...e.currentTarget.querySelectorAll('[data-cp]')];
+    const i = cells.indexOf(document.activeElement);
+    if (i < 0) return;
+    const top = cells[0].offsetTop;
+    const cols = cells.filter((c) => c.offsetTop === top).length;
+    const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key];
+    let j;
+    if (step) j = Math.min(cells.length - 1, Math.max(0, i + step));
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = cells.length - 1;
+    else return;
+    e.preventDefault();
+    set(Number(cells[j].dataset.cp));
+    later(() => cells[j].focus());
+  },
   // Tabs with automatic activation.
   tabKey(e, current, n, set) {
     let i = current;
@@ -190,8 +230,8 @@ if (demo) {
   const output = demo.querySelector('[data-out]');
   const nativeBadge = document.querySelector('[data-native-badge]');
   const show = (s) => {
-    input.textContent = "'" + s + "'";
-    output.innerHTML = "'" + pretty(escape(s)) + "'";
+    input.textContent = s;
+    output.innerHTML = pretty(escape(s));
     if (nativeBadge) nativeBadge.hidden = !NATIVE;
   };
   if (reduced) show(samples[1]);
@@ -233,15 +273,3 @@ if ('IntersectionObserver' in window) {
   });
   counters.forEach((el) => io.observe(el));
 } else counters.forEach(count);
-
-// Gentle parallax on the hero visual.
-const stage = document.querySelector('.stage');
-if (stage && !reduced) {
-  addEventListener('pointermove', (e) => {
-    const x = e.clientX / innerWidth - 0.5;
-    const y = e.clientY / innerHeight - 0.5;
-    stage.style.setProperty('--px', x.toFixed(3));
-    stage.style.setProperty('--py', y.toFixed(3));
-  }, { passive: true });
-  addEventListener('scroll', () => stage.style.setProperty('--sy', Math.min(scrollY, 600).toFixed(0)), { passive: true });
-}
